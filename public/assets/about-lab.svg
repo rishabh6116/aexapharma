@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2b5f8a"/><stop offset="1" stop-color="#7fb3da"/>
+    </linearGradient>
+    <linearGradient id="liqO" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffb347"/><stop offset="1" stop-color="#F7941D"/>
+    </linearGradient>
+    <linearGradient id="liqG" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#9fe0c4"/><stop offset="1" stop-color="#3a9a7a"/>
+    </linearGradient>
+    <linearGradient id="glass" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#fff" stop-opacity=".75"/><stop offset=".5" stop-color="#fff" stop-opacity=".3"/><stop offset="1" stop-color="#fff" stop-opacity=".6"/>
+    </linearGradient>
+    <clipPath id="flask"><path d="M335 120h50v110l70 130a18 18 0 0 1-16 27H281a18 18 0 0 1-16-27l70-130z"/></clipPath>
+    <clipPath id="beaker"><path d="M520 250h110v140a14 14 0 0 1-14 14H534a14 14 0 0 1-14-14z"/></clipPath>
+  </defs>
+  <rect width="800" height="500" fill="url(#bg)"/>
+  <!-- soft shapes -->
+  <circle cx="680" cy="80" r="150" fill="#fff" opacity=".10"/>
+  <circle cx="90" cy="420" r="120" fill="#fff" opacity=".10"/>
+  <circle cx="150" cy="90" r="40" fill="#F7941D" opacity=".85"/>
+  <!-- molecule -->
+  <g stroke="#fff" stroke-width="3" opacity=".7" fill="none">
+    <path d="M600 90l45 26M645 116l0 52M645 168l-45 26M600 194l-45-26M555 168l0-52M555 116l45-26"/>
+    <path d="M645 116l50-20"/>
+  </g>
+  <g fill="#fff">
+    <circle cx="600" cy="90" r="9"/><circle cx="645" cy="116" r="9"/><circle cx="645" cy="168" r="9"/>
+    <circle cx="600" cy="194" r="9"/><circle cx="555" cy="168" r="9"/><circle cx="555" cy="116" r="9"/>
+  </g>
+  <circle cx="695" cy="96" r="11" fill="#F7941D"/>
+  <!-- shelf / table -->
+  <rect x="0" y="400" width="800" height="100" fill="#1f3f5c"/>
+  <rect x="0" y="396" width="800" height="12" fill="#F7941D"/>
+  <!-- big flask -->
+  <g clip-path="url(#flask)">
+    <rect x="250" y="270" width="220" height="140" fill="url(#liqO)"/>
+    <path d="M250 275q35-14 70 0t70 0 80 0v10H250z" fill="#ffd08a" opacity=".6"/>
+  </g>
+  <path d="M335 120h50v110l70 130a18 18 0 0 1-16 27H281a18 18 0 0 1-16-27l70-130z" fill="url(#glass)" stroke="#fff" stroke-width="4" stroke-linejoin="round"/>
+  <rect x="327" y="108" width="66" height="16" rx="5" fill="#fff"/>
+  <g fill="#fff" opacity=".8"><circle cx="340" cy="320" r="7"/><circle cx="375" cy="345" r="5"/><circle cx="395" cy="300" r="4"/><circle cx="355" cy="285" r="3"/></g>
+  <!-- beaker -->
+  <g clip-path="url(#beaker)"><rect x="515" y="300" width="120" height="110" fill="url(#liqG)"/></g>
+  <path d="M520 250h110v140a14 14 0 0 1-14 14H534a14 14 0 0 1-14-14z" fill="url(#glass)" stroke="#fff" stroke-width="4"/>
+  <g stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M520 280h22M520 310h16M520 340h22M520 370h16"/></g>
+  <!-- test tubes rack -->
+  <rect x="80" y="372" width="140" height="24" rx="4" fill="#fff"/>
+  <g>
+    <rect x="95" y="290" width="26" height="100" rx="13" fill="url(#glass)" stroke="#fff" stroke-width="3"/>
+    <rect x="98" y="335" width="20" height="52" rx="10" fill="#F7941D"/>
+    <rect x="137" y="270" width="26" height="120" rx="13" fill="url(#glass)" stroke="#fff" stroke-width="3"/>
+    <rect x="140" y="320" width="20" height="67" rx="10" fill="#9fe0c4"/>
+    <rect x="179" y="300" width="26" height="90" rx="13" fill="url(#glass)" stroke="#fff" stroke-width="3"/>
+    <rect x="182" y="345" width="20" height="42" rx="10" fill="#ffd08a"/>
+  </g>
+  <!-- capsules & tablets -->
+  <g transform="rotate(-25 680 430)">
+    <rect x="640" y="418" width="80" height="30" rx="15" fill="#fff"/>
+    <path d="M680 418h25a15 15 0 0 1 0 30h-25z" fill="#F7941D"/>
+  </g>
+  <circle cx="590" cy="450" r="20" fill="#fff"/><path d="M572 450h36" stroke="#cfd8e0" stroke-width="3"/>
+  <circle cx="740" cy="465" r="14" fill="#F7941D"/><path d="M730 465h20" stroke="#fff" stroke-width="3"/>
+  <!-- plus cross -->
+  <g fill="#fff" opacity=".9"><rect x="60" y="200" width="14" height="44" rx="3"/><rect x="45" y="215" width="44" height="14" rx="3"/></g>
+  <!-- DNA dots -->
+  <g fill="#fff" opacity=".5"><circle cx="470" cy="70" r="5"/><circle cx="500" cy="100" r="4"/><circle cx="450" cy="130" r="3"/><circle cx="730" cy="260" r="5"/></g>
+</svg>

@@ -6,7 +6,7 @@
    Pure JS (no JSX, no DOM) so it also runs in Node.
    ------------------------------------------------------------------ */
 import {
-  LEGAL_NAME, COMPANY, ADDRESS, EMAIL, PHONE, TAGLINE, THERAPIES, PRODUCTS, slugify,
+  LEGAL_NAME, COMPANY, ADDRESS, EMAIL, PHONES, TAGLINE, THERAPIES, PRODUCTS, slugify,
 } from "./data.js";
 
 /* TODO: if your live domain is different, change it here (only place). */
@@ -39,13 +39,6 @@ const STATIC_META = {
     keywords: "about AEXA Pharma, pharmaceutical company Thane, WHO-GMP manufacturer, Aexa Pharma Private Limited",
     type: "AboutPage",
     crumb: "About Us",
-  },
-  "/vision-values": {
-    title: "Vision, Mission & Values | AEXA Pharma",
-    description:
-      "AEXA Pharma's vision, mission and core values – quality first, patient focus, integrity and partnership in everything we manufacture.",
-    keywords: "AEXA Pharma vision, pharma company values, mission, quality first",
-    crumb: "Vision & Values",
   },
   "/products": {
     title: "Pharma Products & Formulations | AEXA Pharma",
@@ -150,7 +143,7 @@ export function organizationLd() {
     name: LEGAL_NAME,
     alternateName: [COMPANY, "AEXA Pharma", "Aexa Pharma Pvt Ltd"],
     url: `${SITE_URL}/`,
-    logo: { "@type": "ImageObject", url: `${SITE_URL}/assets/logo.png`, width: 407, height: 357 },
+    logo: { "@type": "ImageObject", url: `${SITE_URL}/assets/logo.png`, width: 1017, height: 291 },
     image: OG_IMAGE,
     description:
       "WHO-GMP compliant pharmaceutical manufacturer delivering multi-therapeutic formulations for doctors, pharmacists and distribution partners across India.",
@@ -166,7 +159,7 @@ export function organizationLd() {
     contactPoint: [{
       "@type": "ContactPoint",
       contactType: "customer service",
-      telephone: PHONE.replace(/\s+/g, "-"),
+      telephone: PHONES.map((p) => p.display.replace(/\s+/g, "-")),
       email: EMAIL,
       areaServed: "IN",
       availableLanguage: ["en", "hi"],
@@ -211,7 +204,7 @@ function drugLd(p, meta) {
     description: p.benefit,
     activeIngredient: activesWithDose(p),
     manufacturer: { "@id": ORG_ID },
-    image: OG_IMAGE,
+    image: p.images ? p.images.map(abs) : OG_IMAGE,
   };
 }
 

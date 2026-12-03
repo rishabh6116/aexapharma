@@ -1,16 +1,19 @@
 import { Link, useLocation, usePage } from "./router.jsx";
+import HomePage from "./home.jsx";
 import { Icon, HeroArt, GlassArt, PageHero, ContactForm, MapEmbed, VisualAids } from "./components.jsx";
 import {
-  COMPANY, LEGAL_NAME, ADDRESS, EMAIL, PHONE, PHONE_HREF, PILLS, THERAPIES, PRODUCTS, QUALITY,
-  VISION, MISSION, VALUES, RESPONSIBILITY, NEWS, OPENINGS, slugify, therapySlug,
+  COMPANY, LEGAL_NAME, ADDRESS, EMAIL, PHONES, PILLS, THERAPIES, PRODUCTS, QUALITY,
+  VISION, MISSION, MISSION_LONG, VALUES, ABOUT_INTRO, BELIEF, STRIVE, PROMISES, DIRECTOR, RESPONSIBILITY, NEWS, OPENINGS, slugify, therapySlug,
 } from "./data.js";
 
-const productTherapy = (p) => THERAPIES.find((t) => t.products.some((n) => n.startsWith(p.name.split(" ")[0])));
+const sameProduct = (n, p) => n === p.name || n.startsWith(p.name + " ");
+const productTherapy = (p) => THERAPIES.find((t) => t.products.some((n) => sameProduct(n, p)));
 const productPath = (p) => `/products/${slugify(p.name)}`;
 
 function ProductCard({ p }) {
   return (
     <article className="prod-card">
+      {p.images && <Link className="prod-img" to={productPath(p)} aria-label={p.name}><img src={p.images[0]} width="1000" height="1000" loading="lazy" alt={`${p.name} – ${p.indication} formulation pack by Aexa Pharma`} /></Link>}
       <div className="prod-head"><h3>{p.name}</h3><span className="tag">{p.dosage}</span></div>
       <p className="label">Active formulation</p>
       <ul className="formula">
@@ -23,198 +26,97 @@ function ProductCard({ p }) {
   );
 }
 
-/* ---------------- Home ---------------- */
+/* ---------------- Home (redesigned: see home.jsx) ---------------- */
 export function Home() {
   usePage("");
-  return (
-    <>
-      <section className="hero">
-        <div className="wrap hero-grid">
-          <div className="hero-copy">
-            <h1>ADVANCING HEALTH,<br />EXPANDING HOPE.</h1>
-            <p className="orange">QUALITY CARE,<br />ALWAYS THERE.</p>
-          </div>
-          <HeroArt />
-        </div>
-        <div className="pill-strip">
-          <div className="wrap pills">
-            {PILLS.map(([big, small]) => <div className="pill" key={small}><b>{big}</b><span>{small}</span></div>)}
-          </div>
-        </div>
-      </section>
-
-      <section className="intro">
-        <div className="wrap">
-          <p>
-            {LEGAL_NAME} develops and manufactures multi-therapeutic formulations for hospitals,
-            pharmacies and distribution networks, engineered under WHO-GMP compliant conditions
-            and validated at every stage of production. We are based in Thane, Maharashtra.
-          </p>
-          <Link className="btn" to="/about">Know More</Link>
-        </div>
-      </section>
-
-      <section className="feature">
-        <div className="wrap feature-grid">
-          <div className="feature-img"><GlassArt /></div>
-          <div>
-            <h2 className="orange-h">Partner with {COMPANY}</h2>
-            <p>Whether you are a doctor, pharmacist or distributor, our team responds to every inquiry within one business day.</p>
-            <p className="muted">We work directly with doctors, pharmacists and distributors so every formulation reaches the patients who need it.</p>
-            <Link className="btn" to="/contact">Get In Touch</Link>
-          </div>
-        </div>
-      </section>
-
-      <VisualAids />
-
-      <section className="touch">
-        <div className="wrap">
-          <h2 className="orange-h">Quality Care, Always There</h2>
-          <p>
-            From dual-action antibacterials to daily antioxidant support, our portfolio is built
-            around one principle: quality care, always there. Every formulation is backed by
-            rigorous safety and efficacy standards.
-          </p>
-        </div>
-      </section>
-
-      <section className="therapies">
-        <div className="wrap">
-          <h2 className="orange-h center">Coverage Across Five Core Specialties</h2>
-          <div className="th-card">
-            {THERAPIES.map((t) => (
-              <Link to={`/products#${therapySlug(t)}`} className="th" key={t.name}>
-                <span className="glow"><Icon name={t.icon} /></span>
-                <span className="th-name">{t.name}</span>
-                <span className="th-desc">{t.desc}</span>
-                <span className="th-prods">{t.products.join(" · ")}</span>
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="section products">
-        <div className="wrap">
-          <h2 className="orange-h">Featured Formulations</h2>
-          <p className="muted">Active ingredients, indications and clinical benefits for each formulation.</p>
-          <div className="prod-grid">{PRODUCTS.slice(0, 3).map((p) => <ProductCard key={p.name} p={p} />)}</div>
-          <p className="center" style={{ marginTop: 30 }}><Link className="btn" to="/products">View All Products</Link></p>
-        </div>
-      </section>
-
-      <section className="findmore">
-        <div className="wrap">
-          <h2 className="orange-h">Find more about {COMPANY}</h2>
-          <div className="fm-grid">
-            {[
-              ["About Us", "Who we are, what we stand for and where we are headed.", "/about"],
-              ["Our Products", "Seven formulations across five therapeutic areas.", "/products"],
-              ["Quality Standards", "Validated checkpoints from raw material to finished pack.", "/quality"],
-              ["Careers", "Build a career in healthcare with our Thane-based team.", "/careers"],
-            ].map(([t, d, to]) => (
-              <article className="fm-card" key={t}>
-                <h3>{t}</h3><p>{d}</p>
-                <Link className="btn ghost" to={to}>Know More</Link>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-    </>
-  );
+  return <HomePage />;
 }
 
 /* ---------------- About ---------------- */
 export function About() {
-  usePage("About Us", `${LEGAL_NAME} is a WHO-GMP compliant pharmaceutical manufacturer based in Thane, Maharashtra.`);
+  usePage("About Us", `${LEGAL_NAME} is a pharmaceutical company based in Thane, Maharashtra.`);
   return (
     <>
-      <PageHero title="About Us">
-        <p>{LEGAL_NAME} develops and manufactures multi-therapeutic formulations for doctors, pharmacists and distribution partners across India, from our base in Thane, Maharashtra.</p>
-      </PageHero>
+      <PageHero title="About Us" art={<img className="ph-img" src="/assets/about-hero.svg" width="1200" height="750" alt="Aexa Pharma manufacturing facility with medicines in the foreground" />}><p>{ABOUT_INTRO}</p></PageHero>
       <section className="alt">
         <div className="wrap alt-grid">
-          <div className="alt-art"><GlassArt /></div>
+          <div className="alt-art about-img"><img src="/assets/about-lab.svg" width="800" height="500" loading="lazy" alt="Aexa Pharma laboratory illustration with flask, beaker, test tubes and capsules" /></div>
           <div>
-            <h2 className="blue-h">Who we are</h2>
-            <p>We are a WHO-GMP compliant pharmaceutical manufacturer. Our range covers anti-infective, gastroenterology, respiratory, pain management and daily-support categories, engineered and validated at every stage of production.</p>
-            <p>We work directly with doctors, pharmacists and distributors so every formulation reaches the patients who need it.</p>
-            <Link className="btn" to="/vision-values">Vision &amp; Values</Link>
+            <h2 className="blue-h">Introducing {LEGAL_NAME}</h2>
+            <p>{MISSION_LONG}</p>
+            <p>{BELIEF}</p>
           </div>
         </div>
       </section>
-      <section className="therapies">
+      <section className="findmore">
         <div className="wrap">
-          <h2 className="orange-h center">What we do</h2>
+          <h2 className="orange-h">Our Core Values</h2>
           <div className="fm-grid">
-            {[["5", "therapeutic areas"], ["7", "formulations in our range"], ["WHO-GMP", "compliant manufacturing"], ["Thane", "Maharashtra, India"]].map(([b, s]) => (
-              <article className="fm-card stat" key={s}><h3>{b}</h3><p>{s}</p></article>
-            ))}
+            {VALUES.map(([t, d]) => <article className="fm-card" key={t}><h3>{t}</h3><p>{d}</p></article>)}
           </div>
+          <p style={{ marginTop: 30 }}>{STRIVE}</p>
         </div>
       </section>
-    </>
-  );
-}
-
-export function VisionValues() {
-  usePage("Vision & Values");
-  return (
-    <>
-      <PageHero title="Vision & Values"><p>{TAGLINE_TEXT}</p></PageHero>
       <section className="alt">
         <div className="wrap two">
           <div><h2 className="blue-h">Our Vision</h2><p>{VISION}</p></div>
           <div><h2 className="blue-h">Our Mission</h2><p>{MISSION}</p></div>
         </div>
       </section>
-      <section className="findmore">
-        <div className="wrap">
-          <h2 className="orange-h">Our Values</h2>
-          <div className="fm-grid">
-            {VALUES.map(([t, d]) => <article className="fm-card" key={t}><h3>{t}</h3><p>{d}</p></article>)}
+      <section className="alt tint about-close">
+        <div className="wrap center">
+          <h2 className="orange-h">{COMPANY}</h2>
+          <p className="about-tag">Always for the best formulation</p>
+          <div className="chips" style={{ justifyContent: "center" }}>
+            {PROMISES.map((x) => <span className="chip" key={x}>{x}</span>)}
           </div>
+          <div className="about-sign"><span className="about-name">{DIRECTOR.name}</span><span className="about-role">{DIRECTOR.role}</span></div>
         </div>
       </section>
     </>
   );
 }
-const TAGLINE_TEXT = "Advancing Health, Expanding Hope — the principles that guide every formulation we make.";
 
 /* ---------------- Products ---------------- */
+const ORDERED = THERAPIES.flatMap((t) =>
+  t.products.map((n) => PRODUCTS.find((x) => sameProduct(n, x))).filter(Boolean).map((p, k) => ({ p, t, first: k === 0 }))
+);
 export function Products() {
   usePage("Products", "Aexa Pharma formulations across anti-infective, gastroenterology, respiratory, pain management and daily-support categories.");
   return (
     <>
-      <PageHero title="Products">
+      <PageHero title="Products" art={<img className="ph-img" src="/assets/products-hero.jpg" width="1920" height="1080" alt="Aexa Pharma tablet, capsule and suspension product range displayed on a pharmacy counter" />}>
         <p>We produce a focused portfolio of multi-therapeutic formulations targeting a range of acute and chronic conditions. Our range spans five therapeutic areas, each manufactured under WHO-GMP compliant conditions.</p>
       </PageHero>
-      {THERAPIES.map((t, i) => (
-        <section id={therapySlug(t)} key={t.name} className={`alt ${i % 2 ? "" : "tint"}`}>
-          <div className={`wrap alt-grid ${i % 2 ? "rev" : ""}`}>
-            <div className="alt-art icon-art"><Icon name={t.icon} /></div>
-            <div>
-              <h2 className="blue-h">{t.name}</h2>
-              <p>{t.desc}</p>
-              <div className="chips">
-                {t.products.map((n) => {
-                  const p = PRODUCTS.find((x) => n.startsWith(x.name.split(" ")[0]));
-                  return p ? <Link key={n} className="chip" to={productPath(p)}>{n}</Link> : <span key={n} className="chip">{n}</span>;
-                })}
+      {ORDERED.map(({ p, t, first }, i) => (
+        <section id={first ? therapySlug(t) : undefined} key={p.name} className={`alt th-sec ${i % 2 ? "" : "tint"}`}>
+          <div className="wrap">
+            <article className={`alt-grid th-row ${i % 2 ? "rev" : ""}`}>
+              <Link to={productPath(p)} className={`alt-art th-art icon-art${p.images ? " has-img" : ""}`} aria-label={p.name}>
+                {p.images
+                  ? <img src={p.images[0]} width="1000" height="1000" loading="lazy" alt={`${p.name} – ${p.indication} formulation pack by Aexa Pharma`} />
+                  : <Icon name={t.icon} />}
+              </Link>
+              <div>
+                <h2 className="blue-h">{p.name}</h2>
+                <p>{p.benefit}</p>
+                <div className="chips th-chips">
+                  <span className="chip chip-dose">{p.dosage}</span>
+                  {p.formulation.map(([m, d]) => (
+                    <span className="chip chip-ing" key={m}>
+                      <b>{m}</b>{d !== "—" && <em>{d}</em>}
+                    </span>
+                  ))}
+                </div>
+                <div className="th-actions">
+                  <Link className="btn sm" to={productPath(p)}>View Details</Link>{" "}
+                  <Link className="btn sm ghost-o" to={`/contact?product=${encodeURIComponent(p.name)}`}>Inquire Now</Link>
+                </div>
               </div>
-            </div>
+            </article>
           </div>
         </section>
       ))}
-      <section className="section products">
-        <div className="wrap">
-          <h2 className="orange-h">All Formulations</h2>
-          <div className="prod-grid">{PRODUCTS.map((p) => <ProductCard key={p.name} p={p} />)}</div>
-        </div>
-      </section>
-      <VisualAids />
     </>
   );
 }
@@ -234,6 +136,7 @@ export function ProductDetail({ slug }) {
       <section className="alt">
         <div className="wrap two">
           <div>
+            {p.images && <div className="prod-gallery">{p.images.map((src, i) => <img key={src} src={src} width="1000" height="1000" loading={i ? "lazy" : "eager"} alt={`${p.name} pack ${i + 1}`} />)}</div>}
             <h2 className="blue-h">Active formulation</h2>
             <ul className="formula">{p.formulation.map(([m, d]) => <li key={m}><span>{m}</span><b>{d}</b></li>)}</ul>
             <p className="label">Dosage / presentation</p><p>{p.dosage}</p>
@@ -296,10 +199,10 @@ export function Responsibility() {
 
 /* ---------------- Media / Careers ---------------- */
 export function Media() {
-  usePage("Media");
+  usePage("Gallery");
   return (
     <>
-      <PageHero title="Media"><p>News, announcements and updates from {COMPANY}.</p></PageHero>
+      <PageHero title="Gallery"><p>News, announcements and updates from {COMPANY}.</p></PageHero>
       <section className="alt">
         <div className="wrap">
           {NEWS.length === 0 ? (
@@ -351,11 +254,13 @@ export function Contact() {
       <PageHero title="Contact Us"><p>Our team responds to every inquiry within one business day.</p></PageHero>
       <section className="section contact">
         <div className="wrap contact-grid">
-          <div>
+          <div className="ct-info">
+            <span className="hm-kicker">Reach us</span>
             <h2 className="orange-h">Get in touch</h2>
-            <p><b>{LEGAL_NAME}</b></p>
-            <p>{ADDRESS}</p>
-            <p>Phone: <a className="lnk" href={PHONE_HREF}>{PHONE}</a><br />Email: <a className="lnk" href={`mailto:${EMAIL}`}>{EMAIL}</a></p>
+            <p className="ct-name">{LEGAL_NAME}</p>
+            <div className="ct-card"><span className="ct-ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z" /><circle cx="12" cy="10" r="2.5" /></svg></span><div><b>Address</b><p>{ADDRESS}</p></div></div>
+            <div className="ct-card"><span className="ct-ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z" /></svg></span><div><b>Phone</b><p>{PHONES.map((x, i) => <span key={x.href}>{i > 0 && " · "}<a className="lnk" href={x.href}>{x.display}</a></span>)}</p></div></div>
+            <div className="ct-card"><span className="ct-ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m3 7 9 6 9-6" /></svg></span><div><b>Email</b><p><a className="lnk" href={`mailto:${EMAIL}`}>{EMAIL}</a></p></div></div>
           </div>
           <ContactForm defaultMessage={product ? `I would like to inquire about ${product}.` : ""} />
         </div>
@@ -371,7 +276,7 @@ export function Privacy() {
     <section className="alt"><div className="wrap legal">
       <h1 className="orange-h">Privacy Policy</h1>
       {/* TODO: DRAFT — have this reviewed/replaced by your legal advisor. */}
-      <p>{LEGAL_NAME} collects only the information you submit through our contact form (name, role, email, phone number and message) in order to respond to your inquiry.</p>
+      <p>{LEGAL_NAME} collects only the information you submit through our contact form (name, profile, email, phone number and message) in order to respond to your inquiry.</p>
       <p>We do not sell your personal information. We may share it only with service providers who help us respond to you, or where required by law.</p>
       <p>To request access to, or deletion of, your information, write to <a className="lnk" href={`mailto:${EMAIL}`}>{EMAIL}</a>.</p>
     </div></section>
@@ -394,6 +299,7 @@ export function NotFound() {
   usePage("Page not found");
   return (
     <section className="alt"><div className="wrap legal center">
+      <p className="nf-code">404</p>
       <h1 className="orange-h">Page not found</h1>
       <p>The page you are looking for does not exist.</p>
       <Link className="btn" to="/">Back to Home</Link>

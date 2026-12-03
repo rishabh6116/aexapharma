@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link } from "./router.jsx";
-import { COMPANY, LEGAL_NAME, ADDRESS, EMAIL, PHONE, PHONE_HREF, TAGLINE, MAP_SRC, NAV, ROLES, SLIDES, SLIDE_COUNT, THERAPIES, therapySlug } from "./data.js";
+import { COMPANY, LEGAL_NAME, ADDRESS, EMAIL, PHONES, TAGLINE, MAP_SRC, NAV, ROLES, SLIDES, SLIDE_COUNT, THERAPIES, therapySlug } from "./data.js";
 
 export const ICONS = {
   stomach: <path d="M18 8v10c0 8-8 8-8 16a8 8 0 0 0 16 0c0-6 6-6 6-14s-6-8-14-12z" />,
@@ -51,9 +51,15 @@ export function HeroArt() {
 
 export function Logo() {
   return (
-    <Link className="logo" to="/" aria-label={COMPANY + " home"}>
-      <img src="/assets/logo.png" width="55" height="48" alt="" />
-      <span><b>AEXA</b><i>{"PHARMA".split("").map((ch, n) => <em key={n}>{ch}</em>)}</i></span>
+    <Link className="logo" to="/" aria-label={COMPANY + " home"} onClick={(e) => {
+      /* Already on the home page: scroll to top instead of doing nothing */
+      if (window.location.pathname === "/") {
+        e.preventDefault();
+        window.history.replaceState({}, "", "/");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+    }}>
+      <img src="/assets/logo.png" width="210" height="60" alt="" />
     </Link>
   );
 }
@@ -97,6 +103,7 @@ export function Header({ path }) {
             ))}
           </ul>
         </nav>
+        <Link className="btn sm nav-cta" to="/contact">Get in touch</Link>
       </div>
     </header>
   );
@@ -110,8 +117,7 @@ export function Footer() {
           <div>
             <h4>ABOUT AEXA PHARMA</h4>
             <ul>
-              <li><Link to="/about">Company Overview</Link></li>
-              <li><Link to="/vision-values">Vision &amp; Values</Link></li>
+              <li><Link to="/about">About Us</Link></li>
             </ul>
             <p className="foot-text" style={{ marginTop: 14 }}>{TAGLINE}.</p>
           </div>
@@ -131,7 +137,7 @@ export function Footer() {
             <h4>WORK WITH US</h4>
             <ul>
               <li><Link to="/careers">Careers</Link></li>
-              <li><Link to="/media">Media</Link></li>
+              <li><Link to="/media">Gallery</Link></li>
               <li><Link to="/contact">Partner with us</Link></li>
             </ul>
           </div>
@@ -139,7 +145,7 @@ export function Footer() {
             <h4>CONTACT</h4>
             <ul>
               <li className="foot-text">{ADDRESS}</li>
-              <li><a href={PHONE_HREF}>{PHONE}</a></li>
+              {PHONES.map((p) => <li key={p.href}><a href={p.href}>{p.display}</a></li>)}
               <li><a href={`mailto:${EMAIL}`}>{EMAIL}</a></li>
             </ul>
           </div>
@@ -160,8 +166,10 @@ export function Footer() {
 export function PageHero({ title, children, art }) {
   return (
     <section className="page-hero">
+      <div className="ph-blob" aria-hidden="true" /><div className="ph-blob b2" aria-hidden="true" />
       <div className="ph-copy">
         <div className="ph-inner">
+          <span className="ph-kicker">{COMPANY}</span>
           <h1 className="orange-h">{title}</h1>
           {children}
         </div>
@@ -173,7 +181,7 @@ export function PageHero({ title, children, art }) {
 
 /* Contact form; `defaultMessage` pre-fills the message box (e.g. from a product page). */
 export function ContactForm({ defaultMessage = "" }) {
-  const empty = { name: "", role: "", email: "", phone: "", message: defaultMessage };
+  const empty = { name: "", profile: "", email: "", phone: "", message: defaultMessage };
   const [form, setForm] = useState(empty);
   const [sent, setSent] = useState(false);
   const update = (k) => (e) => setForm((f) => ({ ...f, [k]: e.target.value }));
@@ -187,17 +195,16 @@ export function ContactForm({ defaultMessage = "" }) {
   };
   return (
     <form onSubmit={submit}>
-      <label>Full Name<input required autoComplete="name" placeholder="Dr. Anjali Mehta" value={form.name} onChange={update("name")} /></label>
-      <label>Role
-        <select required value={form.role} onChange={update("role")}>
-          <option value="">Select your role</option>
+      <label>Full Name<input required autoComplete="name" placeholder="Enter your full name" value={form.name} onChange={update("name")} /></label>
+      <label>Profile
+        <select required value={form.profile} onChange={update("profile")}>
+          <option value="">Select your profile</option>
           {ROLES.map((r) => <option key={r}>{r}</option>)}
         </select>
       </label>
-      <label>Email<input required type="email" autoComplete="email" placeholder="you@clinic.com" value={form.email} onChange={update("email")} /></label>
+      <label>Email<input required type="email" autoComplete="email" placeholder="example@gmail.com" value={form.email} onChange={update("email")} /></label>
       <label>Phone Number<input required type="tel" autoComplete="tel" placeholder="+91 90000 00000" value={form.phone} onChange={update("phone")} /></label>
       <label>Message<textarea rows="4" placeholder="Tell us about your requirement..." value={form.message} onChange={update("message")} /></label>
-      <p className="fine">By submitting, you agree to be contacted by our partnerships team regarding your inquiry.</p>
       <button className="btn" type="submit">Submit Inquiry</button>
       {sent && <p className="status" role="status">Inquiry submitted. Our team will reach out shortly.</p>}
     </form>

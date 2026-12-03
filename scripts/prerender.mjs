@@ -19,8 +19,8 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { headModel, ALL_PATHS, SITE_URL, productPath } from "../src/seo.js";
 import {
-  LEGAL_NAME, COMPANY, ADDRESS, EMAIL, PHONE, PHONE_HREF, TAGLINE, THERAPIES, PRODUCTS, QUALITY,
-  VISION, MISSION, VALUES, RESPONSIBILITY, NAV, slugify, therapySlug,
+  LEGAL_NAME, COMPANY, ADDRESS, EMAIL, PHONES, TAGLINE, THERAPIES, PRODUCTS, QUALITY,
+  VISION, MISSION, MISSION_LONG, ABOUT_INTRO, VALUES, RESPONSIBILITY, NAV, slugify, therapySlug,
 } from "../src/data.js";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -80,11 +80,9 @@ function bodyFor(p, meta) {
       <h2>Partner with ${esc(COMPANY)}</h2>
       <p>Whether you are a doctor, pharmacist or distributor, our team responds to every inquiry within one business day. ${a("/contact", "Get in touch")}.</p>`;
   } else if (p === "/about") {
-    inner = `<p>${esc(LEGAL_NAME)} develops and manufactures multi-therapeutic formulations for doctors, pharmacists and distribution partners across India, from our base in Thane, Maharashtra.</p>
-      <h2>Who we are</h2><p>We are a WHO-GMP compliant pharmaceutical manufacturer. Our range covers anti-infective, gastroenterology, respiratory, pain management and daily-support categories.</p>`;
-  } else if (p === "/vision-values") {
-    inner = `<h2>Our Vision</h2><p>${esc(VISION)}</p><h2>Our Mission</h2><p>${esc(MISSION)}</p>
-      <h2>Our Values</h2>${ul(VALUES.map(([t, d]) => `<b>${esc(t)}</b> – ${esc(d)}`))}`;
+    inner = `<p>${esc(ABOUT_INTRO)}</p><h2>Our Mission</h2><p>${esc(MISSION_LONG)}</p>
+      <h2>Our Core Values</h2>${ul(VALUES.map(([t, d]) => `<b>${esc(t)}</b> – ${esc(d)}`))}
+      <h2>Our Vision</h2><p>${esc(VISION)}</p><h2>Our Mission</h2><p>${esc(MISSION)}</p>`;
   } else if (p === "/products") {
     inner = `<p>A focused portfolio of multi-therapeutic formulations across five therapeutic areas, manufactured under WHO-GMP compliant conditions.</p>
       ${THERAPIES.map((t) => `<h2>${esc(t.name)}</h2><p>${esc(t.desc)}</p>`).join("")}
@@ -107,7 +105,7 @@ function bodyFor(p, meta) {
     inner = `<p>Join a team that is advancing health and expanding hope. Send your resume to <a href="mailto:${EMAIL}">${EMAIL}</a>.</p>`;
   } else if (p === "/contact") {
     inner = `<p>Our team responds to every inquiry within one business day.</p>
-      <address><b>${esc(LEGAL_NAME)}</b><br />${esc(ADDRESS)}<br />Phone: <a href="${PHONE_HREF}">${esc(PHONE)}</a><br />Email: <a href="mailto:${EMAIL}">${EMAIL}</a></address>`;
+      <address><b>${esc(LEGAL_NAME)}</b><br />${esc(ADDRESS)}<br />Phone: ${PHONES.map((p) => `<a href="${p.href}">${esc(p.display)}</a>`).join(", ")}<br />Email: <a href="mailto:${EMAIL}">${EMAIL}</a></address>`;
   } else {
     if (meta.noindex) h1 = "Page not found";
     inner = `<p>${esc(meta.description)}</p>`;

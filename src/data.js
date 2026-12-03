@@ -4,14 +4,16 @@ export const LOCATION = "Thane, Maharashtra, India";
 export const ADDRESS =
   "Office No. G-1, Ground Floor, Rameshwar Bhuvan, Pokharan Road No. 1, Samata Nagar, Thane West – 400606, Maharashtra";
 export const EMAIL = "md@aexapharma.com";
-export const PHONE = "+91 98765 43210"; // TODO: placeholder number from the old site — replace with the real one
-export const PHONE_HREF = "tel:+919876543210"; // keep in sync with PHONE
+export const PHONES = [
+  { display: "+91 96546 31123", href: "tel:+919654631123" },
+  { display: "+91 83037 05511", href: "tel:+918303705511" },
+]; // keep display and href in sync
 export const TAGLINE = "Advancing Health, Expanding Hope";
 export const MAP_SRC =
   "https://www.google.com/maps?q=Rameshwar%20Bhuvan%2C%20Pokharan%20Road%20No.%201%2C%20Samata%20Nagar%2C%20Thane%20West%2C%20400606&output=embed";
 
 export const PILLS = [
-  ["7", "formulations in our range"],
+  ["13", "formulations in our range"],
   ["5", "therapeutic areas"],
   ["WHO-GMP", "compliant manufacturing"],
 ];
@@ -21,19 +23,19 @@ export const THERAPIES = [
     name: "Anti-Infective / Antibacterial",
     icon: "shield",
     desc: "Broad-spectrum and dual-action antibacterial formulations for mixed and resistant infections, with probiotic support where clinically indicated.",
-    products: ["Cefilan-OF / Cefilan-200", "Doxybid-100"],
+    products: ["Cefilan-OF", "Cefilan-200", "Cefelan-200", "Doxybid-100", "Supermero-1gm"],
   },
   {
     name: "Gastroenterology & GERD",
     icon: "stomach",
     desc: "Sustained-release and combination therapies for acid reflux, dyspepsia and hyperacidity.",
-    products: ["Rabelan-DSR"],
+    products: ["Rabelan-DSR", "Odilan-MD"],
   },
   {
     name: "Respiratory & Anti-Allergic",
     icon: "lungs",
     desc: "Fast-acting formulations for seasonal allergic rhinitis, asthmatic allergies, and dry or allergic cough, with pediatric options.",
-    products: ["Mair-LC (Tablets & Syrup)", "Ycof DM"],
+    products: ["Mair-LC (Tablets & Syrup)", "Ycof DM", "Ycof-AM"],
   },
   {
     name: "Pain Management & Anti-Inflammatory",
@@ -45,20 +47,30 @@ export const THERAPIES = [
     name: "Daily Support & Antioxidants",
     icon: "sun",
     desc: "Multivitamin, mineral and antioxidant formulations that support recovery from debility, degeneration and oxidative stress.",
-    products: ["Vimilan-OD"],
+    products: ["Vimilan-OD", "Kidvital"],
   },
 ];
 
 export const PRODUCTS = [
   {
-    name: "Cefilan-OF / Cefilan-200",
+    name: "Cefilan-OF",
+    images: ["/assets/products/cefilan-of.jpg"],
     dosage: "200mg + 200mg",
     formulation: [["Cefixime", "200mg"], ["Ofloxacin", "200mg"]],
     indication: "Anti-Infective",
     benefit: "Dual-action broad-spectrum antibacterial coverage engineered for mixed bacterial infections.",
   },
   {
+    /* TODO: confirm exact composition and add a pack image for Cefilan-200 */
+    name: "Cefilan-200",
+    dosage: "200mg",
+    formulation: [["Cefixime", "200mg"]],
+    indication: "Anti-Infective",
+    benefit: "Cefixime-based antibacterial therapy for bacterial infections.",
+  },
+  {
     name: "Rabelan-DSR",
+    images: ["/assets/products/rabelan-dsr.jpg"],
     dosage: "20mg + 30mg SR",
     formulation: [["Rabeprazole", "20mg"], ["Domperidone SR", "30mg"]],
     indication: "Gastroenterology",
@@ -66,6 +78,7 @@ export const PRODUCTS = [
   },
   {
     name: "Mair-LC",
+    images: ["/assets/products/mair-lc-tablets.jpg", "/assets/products/mair-lc-syrup.jpg"],
     dosage: "Tablets & Syrup",
     formulation: [["Montelukast", "—"], ["Levocetirizine", "—"]],
     indication: "Respiratory & Anti-Allergic",
@@ -73,6 +86,7 @@ export const PRODUCTS = [
   },
   {
     name: "Vimilan-OD",
+    images: ["/assets/products/vimilan.jpg"],
     dosage: "Once Daily",
     formulation: [["Multivitamins & Minerals", "—"], ["Omega-3 & Antioxidants", "—"]],
     indication: "Daily Support",
@@ -80,6 +94,7 @@ export const PRODUCTS = [
   },
   {
     name: "Doxybid-100",
+    images: ["/assets/products/doxybid-100.jpg"],
     dosage: "100mg",
     formulation: [["Doxycycline", "100mg"], ["Lactic Acid Bacillus", "—"]],
     indication: "Anti-Infective",
@@ -99,6 +114,46 @@ export const PRODUCTS = [
     indication: "Respiratory",
     benefit: "Triple-action relief for dry and allergic cough.",
   },
+  {
+    name: "Cefelan-200",
+    images: ["/assets/products/cefelan-200.jpg"],
+    dosage: "200mg Dispersible",
+    formulation: [["Cefixime", "200mg"], ["Lactic Acid Bacillus", "—"]],
+    indication: "Anti-Infective",
+    benefit: "Dispersible cefixime with probiotic support to protect gut flora during antibiotic therapy.",
+  },
+  {
+    name: "Supermero-1gm",
+    images: ["/assets/products/supermero-1gm.jpg"],
+    dosage: "1gm Injection",
+    formulation: [["Meropenem", "1gm"]],
+    indication: "Anti-Infective",
+    benefit: "Broad-spectrum carbapenem injection for serious bacterial infections. Single-dose vial for I.V. use only.",
+  },
+  {
+    name: "Odilan-MD",
+    images: ["/assets/products/odilan-md.jpg"],
+    dosage: "Mouth Dissolving",
+    formulation: [["Ondansetron", "—"]],
+    indication: "Gastroenterology",
+    benefit: "Mouth-dissolving tablets for the prevention and relief of nausea and vomiting.",
+  },
+  {
+    name: "Ycof-AM",
+    images: ["/assets/products/ycof-am.jpg"],
+    dosage: "100ml Syrup",
+    formulation: [["Terbutaline Sulphate", "—"], ["Ambroxol Hydrochloride", "—"], ["Guaiphenesin", "—"], ["Menthol", "—"]],
+    indication: "Respiratory",
+    benefit: "Bronchodilator and expectorant syrup for productive cough with wheeze and chest congestion.",
+  },
+  {
+    name: "Kidvital",
+    images: ["/assets/products/kidvital.jpg"],
+    dosage: "200ml Syrup",
+    formulation: [["Lycopene", "—"], ["Multivitamins", "—"], ["Multiminerals", "—"]],
+    indication: "Daily Support",
+    benefit: "Lycopene with multivitamin and multimineral syrup for children's everyday nutritional support.",
+  },
 ];
 
 export const QUALITY = [
@@ -111,7 +166,7 @@ export const QUALITY = [
 export const SLIDE_COUNT = 14;
 export const SLIDES = Array.from({ length: SLIDE_COUNT }, (_, i) => `/assets/slides/slide${i + 1}.jpeg`);
 
-export const ROLES = ["Doctor", "Pharmacist", "Distributor", "Other"];
+export const ROLES = ["Doctor", "Pharmacist", "Distributor/Wholesaler", "Retailer", "Consumer"]; // shown as "Profile" in the contact form
 
 
 export const slugify = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
@@ -119,27 +174,30 @@ export const therapySlug = (t) => slugify(t.name);
 
 /* Main navigation (dropdown children = sub). Edit labels/paths here. */
 export const NAV = [
-  { label: "About Us", to: "/about", sub: [
-    { label: "Company Overview", to: "/about" },
-    { label: "Vision & Values", to: "/vision-values" },
-  ] },
+  { label: "About Us", to: "/about" },
   { label: "Products", to: "/products" },
   { label: "Quality", to: "/quality" },
   { label: "Responsibility", to: "/responsibility" },
-  { label: "Media", to: "/media" },
+  { label: "Gallery", to: "/media" },
   { label: "Careers", to: "/careers" },
   { label: "Contact Us", to: "/contact" },
 ];
 
-/* TODO: DRAFT COPY — review and replace with your real company text. */
-export const VISION = "To be a trusted name in Indian healthcare by making quality medicines accessible to the doctors, pharmacists and patients who depend on them.";
-export const MISSION = "To develop and manufacture dependable multi-therapeutic formulations under WHO-GMP compliant conditions, and to support our partners with responsive, transparent service.";
+/* About Us content (from the company introduction letter) */
+export const ABOUT_INTRO = "Aexa Pharma Private Limited is a Thane, Maharashtra-based pharmaceutical company committed to promoting and delivering quality branded medicines at genuine and affordable prices.";
+export const VISION = "To become a trusted pharmaceutical company recognized for quality medicines, ethical business practices and affordable healthcare.";
+export const MISSION = "To serve humanity by making quality branded medicines accessible at genuine prices.";
+export const MISSION_LONG = "Our mission is to make quality healthcare accessible to society by providing reliable, quality-driven pharmaceutical formulations at reasonable prices, contributing towards a healthier society and a stronger nation.";
+export const BELIEF = "At Aexa Pharma, we strongly believe that healthcare is not just a business but a social responsibility. Our foundation is built on four core values:";
 export const VALUES = [
-  ["Quality First", "No batch leaves our hands without documented testing and validation."],
-  ["Patient Focus", "Every formulation is chosen for a clear clinical need."],
-  ["Integrity", "Honest communication with doctors, pharmacists and distribution partners."],
-  ["Partnership", "We grow when our partners grow, and respond to every inquiry within one business day."],
+  ["Ethics", "Conducting business with honesty, transparency and integrity."],
+  ["Commitment", "Maintaining consistent quality and building lasting trust."],
+  ["Humanity", "Putting people's health and well-being at the centre of everything we do."],
+  ["Social Responsibility", "Contributing positively towards society and the nation's healthcare needs."],
 ];
+export const STRIVE = "We continuously strive to bring the best pharmaceutical formulations, maintaining our commitment to quality, reliability and genuine pricing.";
+export const PROMISES = ["Quality Medicines", "Genuine Prices", "Better Health", "A Healthier Nation"];
+export const DIRECTOR = { name: "Ashish Kumar Pandey", role: "Director" };
 export const RESPONSIBILITY = [
   ["Patient Safety", "Formulations are manufactured and documented to GMP standards so they can be traced from raw material to pack."],
   ["Ethical Practice", "We communicate product information accurately and responsibly to healthcare professionals."],
