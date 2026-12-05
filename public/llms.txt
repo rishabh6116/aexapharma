@@ -1,0 +1,14 @@
+# AEXA Pharma
+
+> Aexa Pharma Private Limited is a pharmaceutical company in Thane, Maharashtra, India. It markets quality branded medicines and multi-therapeutic formulations manufactured under WHO-GMP compliant conditions, for doctors, pharmacists and distributors.
+
+Address: Office No. G-1, Ground Floor, Rameshwar Bhuvan, Pokharan Road No. 1, Samata Nagar, Thane West, 400606, Maharashtra, India
+Phone: +91 96546 31123, +91 63933 59969
+Email: md@aexapharma.com, aexapharma@gmail.com
+
+## Key pages
+- [Home](https://aexapharma.com/): company overview
+- [Products](https://aexapharma.com/products): all 13 formulations across five therapeutic areas
+- [About](https://aexapharma.com/about): vision, mission and values
+- [Quality](https://aexapharma.com/quality): quality and WHO-GMP practices
+- [Contact](https://aexapharma.com/contact): inquiries from doctors, pharmacists and distributors

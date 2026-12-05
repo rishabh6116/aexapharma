@@ -1,11 +1,27 @@
 User-agent: *
 Allow: /
 
-# Google / Bing / AI-search crawlers are all welcome
+# Search engines
 User-agent: Googlebot
 Allow: /
 
 User-agent: Bingbot
+Allow: /
+
+# AI search / answer engines
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
 Allow: /
 
 Sitemap: https://aexapharma.com/sitemap.xml

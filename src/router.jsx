@@ -1,5 +1,6 @@
 import { useEffect, useSyncExternalStore } from "react";
 import { headModel } from "./seo.js";
+import { preloadRoute } from "./heroes.js";
 
 /* Tiny History-API router (no extra dependency). */
 const subscribe = (cb) => {
@@ -27,7 +28,8 @@ export function Link({ to, children, onClick, ...rest }) {
     e.preventDefault();
     navigate(to);
   };
-  return <a href={to} onClick={handle} {...rest}>{children}</a>;
+  const warm = () => preloadRoute(to, 0);
+  return <a href={to} onClick={handle} onMouseEnter={warm} onFocus={warm} onTouchStart={warm} {...rest}>{children}</a>;
 }
 
 /* Set (or create) a <meta>/<link> in <head> */
