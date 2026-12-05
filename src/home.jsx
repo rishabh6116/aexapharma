@@ -1,10 +1,12 @@
-import { useEffect, useRef, useState } from "react";
+import { lazy, Suspense, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Link } from "./router.jsx";
-import { Icon, HeroArt, VisualAids } from "./components.jsx";
+import { Icon, HeroArt, VisualAids, Faq } from "./components.jsx";
+import { HOME_FAQS } from "./seo.js";
 import {
   COMPANY, LEGAL_NAME, PHONES, PILLS, THERAPIES, PRODUCTS, slugify, therapySlug,
 } from "./data.js";
 
+const Scene3D = lazy(() => import("./Scene3D.jsx"));
 const productPath = (p) => `/products/${slugify(p.name)}`;
 const reduced = () => typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -48,9 +50,6 @@ function Counter({ value }) {
   return <span ref={ref}>{n}</span>;
 }
 
-const Arrow = () => (
-  <svg className="hm-arrow" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
-);
 
 /* ---------------- Hero ---------------- */
 function Hero() {
@@ -63,21 +62,60 @@ function Hero() {
     el.style.setProperty("--my", ((e.clientY - r.top) / r.height - 0.5).toFixed(3));
   };
   const words = ["Advancing", "Health,", "Expanding", "Hope."];
+  const brand = "AEXA PHARMA";
+  const lockRef = useRef(null);
+
+  /* Align the tagline: starts under the "E" of AEXA, line 1 ends under the "M" of PHARMA.
+     Everything is measured in layout units and applied as ratios/em, so it stays correct at any screen size. */
+  useLayoutEffect(() => {
+    const lock = lockRef.current;
+    if (!lock) return;
+    const fit = () => {
+      const h1 = lock.querySelector(".hm-title");
+      const chars = lock.querySelectorAll(".hm-bc");
+      const w0 = lock.querySelector('.hm-w[data-k="0"]');
+      const w1 = lock.querySelector('.hm-w[data-k="1"]');
+      if (!h1 || chars.length < 10 || !w0 || !w1) return;
+      const stats = lock.parentElement && lock.parentElement.querySelector(".hm-stats");
+      if (stats) stats.style.left = window.innerWidth < 900 ? "0px" : "-6px"; /* small nudge left of exact centre */
+      if (window.innerWidth < 900) { h1.style.removeProperty("--k"); h1.style.removeProperty("margin-left"); return; }
+      const startX = chars[1].offsetLeft;                         // left edge of E
+      const endX = chars[9].offsetLeft + chars[9].offsetWidth;    // right edge of M
+      const target = endX - startX;
+      const k0 = 0.5;
+      h1.style.setProperty("--k", k0);
+      h1.style.marginLeft = "0px";
+      const line1 = w1.offsetLeft + w1.offsetWidth - w0.offsetLeft;
+      if (!line1) return;
+      h1.style.setProperty("--k", (k0 * target / line1).toFixed(4));
+      h1.style.marginLeft = (startX / lock.offsetWidth * 100).toFixed(3) + "%";
+    };
+    fit();
+    const again = () => requestAnimationFrame(fit);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(again);
+    window.addEventListener("resize", again);
+    return () => window.removeEventListener("resize", again);
+  }, []);
+
   return (
     <section className="hm-hero" ref={ref} onMouseMove={onMove}>
       <div className="hm-blob b1" aria-hidden="true" /><div className="hm-blob b2" aria-hidden="true" /><div className="hm-blob b3" aria-hidden="true" />
       <div className="hm-grain" aria-hidden="true" />
       <div className="wrap hm-hero-grid">
         <div className="hm-copy">
-          <h1 className="hm-title" aria-label="Advancing Health, Expanding Hope.">
-            {words.map((w, i) => (
-              <span className={"hm-w" + (i > 1 ? " grad" : "")} style={{ "--i": i }} key={w} aria-hidden="true">{w}&nbsp;</span>
-            ))}
-          </h1>
-          <p className="hm-sub">Quality care, always there. {COMPANY} develops multi-therapeutic formulations for doctors, pharmacists and distributors across India.</p>
-          <div className="hm-cta">
-            <Link className="hm-btn primary" to="/products">Explore Products</Link>
-            <Link className="hm-btn ghost" to="/contact">Partner with us</Link>
+          <div className="hm-lockup-wrap">
+          <div className="hm-lockup" ref={lockRef}>
+            <div className="hm-brand" aria-hidden="true">
+              {brand.split("").map((c, i) => <span className="hm-bc" key={i}>{c === " " ? "\u00a0" : c}</span>)}
+            </div>
+            <h1 className="hm-title" aria-label="Advancing Health, Expanding Hope.">
+              {words.map((w, i) => (
+                <span key={w}>
+                  <span className={"hm-w" + (i > 1 ? " grad" : "")} data-k={i} style={{ "--i": i }} aria-hidden="true">{w}</span>
+                  {i === 1 ? <br /> : " "}
+                </span>
+              ))}
+            </h1>
           </div>
           <div className="hm-stats">
             {PILLS.map(([big, small]) => (
@@ -87,24 +125,21 @@ function Hero() {
               </div>
             ))}
           </div>
+          </div>
         </div>
 
-        <div className="hm-visual" aria-hidden="true">
-          <div className="hm-ring r1"><i /></div>
-          <div className="hm-ring r2"><i /><i /></div>
-          <div className="hm-ring r3"><i /></div>
-          <div className="hm-core"><HeroArt /></div>
-          <span className="hm-cap c1" /><span className="hm-cap c2" /><span className="hm-cap c3" /><span className="hm-cap c4" />
+        <div className="hm-visual hm-visual3d" aria-hidden="true">
+          <div className="hm-core hm-core-fallback"><HeroArt /></div>
+          <Suspense fallback={null}><Scene3D /></Suspense>
         </div>
       </div>
-      <a className="hm-scroll" href="#hm-about" aria-label="Scroll to content"><span /></a>
     </section>
   );
 }
 
 /* ---------------- Marquee ---------------- */
 function Marquee() {
-  const items = ["WHO-GMP compliant", "Thane, Maharashtra", "13 formulations", "5 therapeutic areas", "Doctors · Pharmacists · Distributors", "Quality care, always there"];
+  const items = ["WHO-GMP compliant", "Thane, Maharashtra", "42 ethical brands", "6 segments", "Doctors · Pharmacists · Distributors", "Quality care, always there"];
   const row = (k) => (
     <ul className="hm-mq-row" aria-hidden={k > 0} key={k}>
       {items.map((t) => <li key={t + k}><i />{t}</li>)}
@@ -116,12 +151,12 @@ function Marquee() {
 /* ---------------- Home ---------------- */
 export default function HomePage() {
   useRv();
-  const featured = PRODUCTS.filter((p) => p.images).slice(0, 4);
+  const featured = PRODUCTS.filter((p) => p.images).slice(0, 5);
   const call = PHONES && PHONES[0];
   const why = [
     ["shield", "WHO-GMP compliant", "Manufacturing engineered under WHO-GMP compliant conditions."],
     ["bolt", "Validated at every stage", "Checkpoints from raw material to the finished pack."],
-    ["sun", "Multi-therapeutic range", "Twelve formulations across five therapeutic areas."],
+    ["sun", "Multi-therapeutic range", "Thirteen formulations across five therapeutic areas."],
     ["lungs", "Fast, direct response", "Every inquiry answered within one business day."],
   ];
   const steps = [
@@ -145,13 +180,15 @@ export default function HomePage() {
               pharmacies and distribution networks, engineered under WHO-GMP compliant conditions
               and validated at every stage of production. We are based in Thane, Maharashtra.
             </p>
-            <Link className="hm-btn primary" to="/about">Know more <Arrow /></Link>
+            <Link className="hm-btn primary" to="/about">Know more</Link>
           </div>
           <div className="hm-tiles">
             {why.map(([ic, t, d], i) => (
               <article className="hm-tile rv" style={{ "--dl": i * 90 + "ms" }} key={t}>
-                <span className="hm-ico"><Icon name={ic} /></span>
-                <h3>{t}</h3>
+                <span className="hm-cardtop">
+                  <span className="hm-ico sm"><Icon name={ic} /></span>
+                  <h3>{t}</h3>
+                </span>
                 <p>{d}</p>
               </article>
             ))}
@@ -176,7 +213,7 @@ export default function HomePage() {
                 <p>{t.desc}</p>
                 <span className="hm-foot">
                   <span className="hm-tags">{t.products.slice(0, 4).map((n) => <em key={n}>{n}</em>)}</span>
-                  <span className="hm-more">Explore <Arrow /></span>
+                  <span className="hm-more">Explore</span>
                 </span>
               </Link>
             ))}
@@ -191,17 +228,19 @@ export default function HomePage() {
           <div className="hm-head row rv">
             <div>
               <span className="hm-kicker">Our products</span>
-              <h2 className="hm-h2">A glimpse of <span className="grad">our range</span></h2>
+              <h2 className="hm-h2">A glimpse of <span className="grad">our products</span></h2>
             </div>
-            <Link className="hm-btn ghost" to="/products">View all products <Arrow /></Link>
+            <Link className="hm-btn ghost" to="/products">View all products</Link>
           </div>
           <div className="hm-pgrid">
             {featured.map((p, i) => (
               <Link className="hm-pcard rv" style={{ "--dl": i * 90 + "ms" }} to={productPath(p)} key={p.name}>
-                <span className="hm-pimg"><img src={p.images[0]} width="1000" height="1000" loading="lazy" alt={`${p.name} – ${p.indication} formulation pack by Aexa Pharma`} /></span>
-                <span className="hm-pbody">
+                <span className="hm-pimg">
+                  <img src={p.images[0]} width="1000" height="1000" loading="lazy" alt={`${p.name} – ${p.indication} formulation pack by Aexa Pharma`} />
                   <span className="hm-ptag">{p.indication}</span>
-                  <span className="hm-prow">
+                </span>
+                <span className="hm-pbody">
+                  <span className="hm-ptext">
                     <strong>{p.name}</strong>
                     <span className="hm-more">View details</span>
                   </span>
@@ -209,6 +248,14 @@ export default function HomePage() {
               </Link>
             ))}
           </div>
+          <nav className="seo-links" aria-label="All AEXA Pharma formulations">
+            <h3>All AEXA Pharma formulations</h3>
+            <ul>
+              {PRODUCTS.map((p) => (
+                <li key={p.name}><Link to={productPath(p)}>{p.name}</Link><span>{p.formulation.map(([m]) => m).join(" + ")}</span></li>
+              ))}
+            </ul>
+          </nav>
         </div>
       </section>
 
@@ -227,9 +274,11 @@ export default function HomePage() {
               </li>
             ))}
           </ol>
-          <p className="center" style={{ marginTop: 34 }}><Link className="hm-btn ghost" to="/quality">Our quality standards <Arrow /></Link></p>
+          <p className="center" style={{ marginTop: 34 }}><Link className="hm-btn ghost" to="/quality">Our quality standards</Link></p>
         </div>
       </section>
+
+      <Faq items={HOME_FAQS} title="About AEXA Pharma – frequently asked questions" />
 
       <section className="hm-cta-band">
         <div className="hm-blob b1" aria-hidden="true" /><div className="hm-blob b2" aria-hidden="true" />
@@ -238,8 +287,8 @@ export default function HomePage() {
           <p>Whether you are a doctor, pharmacist or distributor, our team responds to every inquiry within one business day.</p>
           <div className="hm-roles"><span>Doctors</span><span>Pharmacists</span><span>Distributors</span></div>
           <div className="hm-cta">
-            <Link className="hm-btn light" to="/contact">Get in touch <Arrow /></Link>
-            {call && <a className="hm-btn outline" href={call.href}>Call {call.display}</a>}
+            <Link className="hm-btn primary" to="/contact">Get in touch</Link>
+            {call && <a className="hm-btn ghost" href={call.href}>Call {call.display}</a>}
           </div>
         </div>
       </section>
@@ -252,12 +301,11 @@ export default function HomePage() {
           <div className="hm-links">
             {[
               ["About Us", "Who we are, what we stand for and where we are headed.", "/about"],
-              ["Our Products", "Twelve formulations across five therapeutic areas.", "/products"],
+              ["Our Products", "Thirteen formulations across five therapeutic areas.", "/products"],
               ["Quality Standards", "Validated checkpoints from raw material to finished pack.", "/quality"],
-              ["Careers", "Build a career in healthcare with our Thane-based team.", "/careers"],
             ].map(([t, d, to], i) => (
               <Link className="hm-link rv" style={{ "--dl": i * 80 + "ms" }} to={to} key={t}>
-                <h3>{t}</h3><p>{d}</p><span className="hm-more">Know more <Arrow /></span>
+                <h3>{t}</h3><p>{d}</p><span className="hm-more">Know more</span>
               </Link>
             ))}
           </div>

@@ -1,10 +1,14 @@
-import { useEffect, useState, useRef } from "react";
+import { useEffect, useLayoutEffect, useState, useRef } from "react";
+import { flushSync } from "react-dom";
 import "./styles.css";
 import { useLocation } from "./router.jsx";
+import { preloadRoute } from "./heroes.js";
+import { enableTilt3D } from "./tilt3d.js";
+import { enableScrollFx } from "./scrollfx.js";
 import { Header, Footer } from "./components.jsx";
 import {
   Home, About, Products, ProductDetail, Quality, Responsibility,
-  Media, Careers, Contact, Privacy, Disclaimer, NotFound,
+  Media, Contact, Privacy, Disclaimer, NotFound,
 } from "./pages.jsx";
 
 const ROUTES = {
@@ -13,8 +17,7 @@ const ROUTES = {
   "/products": Products,
   "/quality": Quality,
   "/responsibility": Responsibility,
-  "/media": Media,
-  "/careers": Careers,
+  "/gallery": Media,
   "/contact": Contact,
   "/privacy-policy": Privacy,
   "/disclaimer": Disclaimer,
@@ -24,7 +27,7 @@ const ROUTES = {
 function useReveal(path) {
   useEffect(() => {
     if (!("IntersectionObserver" in window) || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const els = document.querySelectorAll(".th,.fm-card,.prod-card,.alt-grid>*,.two>*,.touch .wrap,.feature-grid>*,.jobs li,.news article,.contact-grid>*,.about-close .wrap");
+    const els = [...document.querySelectorAll(".th,.fm-card,.prod-card,.alt-grid>*,.two>*,.touch .wrap,.feature-grid>*,.jobs li,.news article,.contact-grid>*,.about-close .wrap")].filter((el) => !el.className.split(" ").some((c) => c.startsWith("sx")));
     const io = new IntersectionObserver((entries) => {
       entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
     }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
@@ -46,30 +49,46 @@ function useScrolled() {
   }, []);
 }
 
+if (typeof document !== "undefined" && document.startViewTransition) document.documentElement.classList.add("has-vt");
+
 export default function App() {
   const { path } = useLocation();
   const [shown, setShown] = useState(path);
   const [leaving, setLeaving] = useState(false);
   const first = useRef(true);
 
-  /* Fade the old page out, swap, jump to top (instantly, while hidden), fade the new page in */
+  /* Smooth page change: preload the next page's hero image, then cross-fade old -> new with the
+     View Transitions API (no blank gap). Browsers without it fall back to a gentle fade out/in. */
   useEffect(() => {
     if (first.current) { first.current = false; return; }
     if (path === shown) return;
-    setLeaving(true);
-    const t = setTimeout(() => {
-      const root = document.documentElement;
+    let cancelled = false;
+    const root = document.documentElement;
+    const swap = () => {
       root.style.scrollBehavior = "auto";
       window.scrollTo(0, 0);
       setShown(path);
-      requestAnimationFrame(() => {
-        root.style.scrollBehavior = "";
-        setLeaving(false);
-      });
-    }, 220);
-    return () => clearTimeout(t);
+    };
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    preloadRoute(path).then(() => {
+      if (cancelled) return;
+      if (document.startViewTransition && !reduce) {
+        const vt = document.startViewTransition(() => { flushSync(swap); });
+        vt.finished.finally(() => { root.style.scrollBehavior = ""; });
+      } else {
+        setLeaving(true);
+        setTimeout(() => {
+          if (cancelled) return;
+          swap();
+          requestAnimationFrame(() => { root.style.scrollBehavior = ""; setLeaving(false); });
+        }, reduce ? 0 : 200);
+      }
+    });
+    return () => { cancelled = true; };
   }, [path]);
 
+  useLayoutEffect(() => enableScrollFx(), [shown]);   /* scroll-linked animations (runs before paint so nothing flashes) */
+  useEffect(() => enableTilt3D(), [shown]);
   useReveal(shown);
   useScrolled();
   let page;
@@ -84,7 +103,7 @@ export default function App() {
       <Header path={path} />
       <main id="main" key={shown} className={"page-fade" + (leaving ? " leaving" : "")}>{page}</main>
       <Footer />
-      <a className="wa-float" href="https://wa.me/919654631123?text=Hello%20AEXA%20Pharma" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp">
+      <a className="wa-float" href="https://wa.me/916393359969?text=Hi" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp">
         <svg viewBox="0 0 32 32" width="28" height="28" fill="#fff" aria-hidden="true"><path d="M16.003 3C8.83 3 3 8.83 3 16c0 2.29.6 4.52 1.74 6.49L3 29l6.7-1.72A12.94 12.94 0 0 0 16 29c7.17 0 13-5.83 13-13S23.17 3 16.003 3zm0 23.7c-1.97 0-3.9-.53-5.58-1.53l-.4-.24-3.98 1.02 1.06-3.88-.26-.4A10.66 10.66 0 0 1 5.3 16c0-5.9 4.8-10.7 10.7-10.7 5.9 0 10.7 4.8 10.7 10.7 0 5.9-4.8 10.7-10.697 10.7zm5.87-8c-.32-.16-1.9-.94-2.2-1.05-.3-.1-.51-.16-.73.16-.21.32-.83 1.05-1.02 1.26-.19.21-.38.24-.7.08-.32-.16-1.35-.5-2.57-1.58-.95-.84-1.59-1.89-1.77-2.2-.19-.32-.02-.5.14-.66.14-.14.32-.38.48-.57.16-.19.21-.32.32-.54.1-.21.05-.4-.03-.56-.08-.16-.73-1.76-1-2.41-.26-.63-.53-.54-.73-.55h-.62c-.21 0-.56.08-.85.4-.29.32-1.12 1.09-1.12 2.66 0 1.57 1.15 3.08 1.3 3.29.16.21 2.25 3.44 5.46 4.82.76.33 1.36.52 1.82.67.77.24 1.46.21 2.01.13.61-.09 1.9-.78 2.16-1.53.27-.75.27-1.39.19-1.53-.08-.13-.29-.21-.61-.37z"/></svg>
       </a>
     </>

@@ -3,19 +3,25 @@ export const LEGAL_NAME = "Aexa Pharma Private Limited";
 export const LOCATION = "Thane, Maharashtra, India";
 export const ADDRESS =
   "Office No. G-1, Ground Floor, Rameshwar Bhuvan, Pokharan Road No. 1, Samata Nagar, Thane West – 400606, Maharashtra";
-export const EMAIL = "md@aexapharma.com";
+export const EMAILS = ["md@aexapharma.com", "aexapharma@gmail.com"];
+export const EMAIL = EMAILS[0]; // primary email
 export const PHONES = [
   { display: "+91 96546 31123", href: "tel:+919654631123" },
-  { display: "+91 83037 05511", href: "tel:+918303705511" },
+  { display: "+91 63933 59969", href: "tel:+916393359969" },
 ]; // keep display and href in sync
+// Contact form -> email via Web3Forms (https://web3forms.com).
+// 1) Get a free Access Key by entering the email that should RECEIVE inquiries. 2) Paste it below.
+// To change the receiving email later: generate a new key for the new email and replace this value.
+export const WEB3FORMS_KEY = "5e3756cd-c693-4478-943f-50369ca49999";
 export const TAGLINE = "Advancing Health, Expanding Hope";
 export const MAP_SRC =
   "https://www.google.com/maps?q=Rameshwar%20Bhuvan%2C%20Pokharan%20Road%20No.%201%2C%20Samata%20Nagar%2C%20Thane%20West%2C%20400606&output=embed";
 
 export const PILLS = [
-  ["13", "formulations in our range"],
-  ["5", "therapeutic areas"],
-  ["WHO-GMP", "compliant manufacturing"],
+  ["42", "ethical brands"],
+  ["6", "segments"],
+  ["WHO-GMP", "compliance manufacturing"],
+  ["Thane", "Maharashtra, India"],
 ];
 
 export const THERAPIES = [
@@ -54,15 +60,16 @@ export const THERAPIES = [
 export const PRODUCTS = [
   {
     name: "Cefilan-OF",
-    images: ["/assets/products/cefilan-of.jpg"],
+    images: ["/assets/products/cefilan-of-v2.webp"],
     dosage: "200mg + 200mg",
     formulation: [["Cefixime", "200mg"], ["Ofloxacin", "200mg"]],
     indication: "Anti-Infective",
     benefit: "Dual-action broad-spectrum antibacterial coverage engineered for mixed bacterial infections.",
   },
   {
-    /* TODO: confirm exact composition and add a pack image for Cefilan-200 */
+    /* TODO: confirm exact composition for Cefilan-200 */
     name: "Cefilan-200",
+    images: ["/assets/products/cefilan-200-v2.webp"],
     dosage: "200mg",
     formulation: [["Cefixime", "200mg"]],
     indication: "Anti-Infective",
@@ -70,7 +77,7 @@ export const PRODUCTS = [
   },
   {
     name: "Rabelan-DSR",
-    images: ["/assets/products/rabelan-dsr.jpg"],
+    images: ["/assets/products/rabelan-dsr-v2.webp"],
     dosage: "20mg + 30mg SR",
     formulation: [["Rabeprazole", "20mg"], ["Domperidone SR", "30mg"]],
     indication: "Gastroenterology",
@@ -78,7 +85,7 @@ export const PRODUCTS = [
   },
   {
     name: "Mair-LC",
-    images: ["/assets/products/mair-lc-tablets.jpg", "/assets/products/mair-lc-syrup.jpg"],
+    images: ["/assets/products/mair-lc-tablets-v2.webp", "/assets/products/mair-lc-syrup-v2.webp"],
     dosage: "Tablets & Syrup",
     formulation: [["Montelukast", "—"], ["Levocetirizine", "—"]],
     indication: "Respiratory & Anti-Allergic",
@@ -86,7 +93,7 @@ export const PRODUCTS = [
   },
   {
     name: "Vimilan-OD",
-    images: ["/assets/products/vimilan.jpg"],
+    images: ["/assets/products/vimilan-v2.webp"],
     dosage: "Once Daily",
     formulation: [["Multivitamins & Minerals", "—"], ["Omega-3 & Antioxidants", "—"]],
     indication: "Daily Support",
@@ -94,7 +101,7 @@ export const PRODUCTS = [
   },
   {
     name: "Doxybid-100",
-    images: ["/assets/products/doxybid-100.jpg"],
+    images: ["/assets/products/doxybid-100-v2.webp"],
     dosage: "100mg",
     formulation: [["Doxycycline", "100mg"], ["Lactic Acid Bacillus", "—"]],
     indication: "Anti-Infective",
@@ -102,6 +109,7 @@ export const PRODUCTS = [
   },
   {
     name: "Panocin",
+    images: ["/assets/products/panocin-v2.webp"],
     dosage: "100mg + 500mg",
     formulation: [["Nimesulide", "100mg"], ["Paracetamol", "500mg"]],
     indication: "Pain Management",
@@ -109,6 +117,7 @@ export const PRODUCTS = [
   },
   {
     name: "Ycof DM",
+    images: ["/assets/products/ycof-dm-v2.webp"],
     dosage: "Triple-Action",
     formulation: [["Dextromethorphan", "—"], ["Chlorpheniramine", "—"], ["Phenylephrine", "—"]],
     indication: "Respiratory",
@@ -116,7 +125,7 @@ export const PRODUCTS = [
   },
   {
     name: "Cefelan-200",
-    images: ["/assets/products/cefelan-200.jpg"],
+    images: ["/assets/products/cefelan-200-v2.webp"],
     dosage: "200mg Dispersible",
     formulation: [["Cefixime", "200mg"], ["Lactic Acid Bacillus", "—"]],
     indication: "Anti-Infective",
@@ -124,7 +133,7 @@ export const PRODUCTS = [
   },
   {
     name: "Supermero-1gm",
-    images: ["/assets/products/supermero-1gm.jpg"],
+    images: ["/assets/products/supermero-1gm-v2.webp"],
     dosage: "1gm Injection",
     formulation: [["Meropenem", "1gm"]],
     indication: "Anti-Infective",
@@ -132,7 +141,7 @@ export const PRODUCTS = [
   },
   {
     name: "Odilan-MD",
-    images: ["/assets/products/odilan-md.jpg"],
+    images: ["/assets/products/odilan-md-v2.webp"],
     dosage: "Mouth Dissolving",
     formulation: [["Ondansetron", "—"]],
     indication: "Gastroenterology",
@@ -140,7 +149,7 @@ export const PRODUCTS = [
   },
   {
     name: "Ycof-AM",
-    images: ["/assets/products/ycof-am.jpg"],
+    images: ["/assets/products/ycof-am-v2.webp"],
     dosage: "100ml Syrup",
     formulation: [["Terbutaline Sulphate", "—"], ["Ambroxol Hydrochloride", "—"], ["Guaiphenesin", "—"], ["Menthol", "—"]],
     indication: "Respiratory",
@@ -148,7 +157,7 @@ export const PRODUCTS = [
   },
   {
     name: "Kidvital",
-    images: ["/assets/products/kidvital.jpg"],
+    images: ["/assets/products/kidvital-v2.webp"],
     dosage: "200ml Syrup",
     formulation: [["Lycopene", "—"], ["Multivitamins", "—"], ["Multiminerals", "—"]],
     indication: "Daily Support",
@@ -163,8 +172,6 @@ export const QUALITY = [
   ["Stability & Packaging", "Formulations are stability-tested and sealed under controlled conditions."],
 ];
 
-export const SLIDE_COUNT = 14;
-export const SLIDES = Array.from({ length: SLIDE_COUNT }, (_, i) => `/assets/slides/slide${i + 1}.jpeg`);
 
 export const ROLES = ["Doctor", "Pharmacist", "Distributor/Wholesaler", "Retailer", "Consumer"]; // shown as "Profile" in the contact form
 
@@ -178,8 +185,7 @@ export const NAV = [
   { label: "Products", to: "/products" },
   { label: "Quality", to: "/quality" },
   { label: "Responsibility", to: "/responsibility" },
-  { label: "Gallery", to: "/media" },
-  { label: "Careers", to: "/careers" },
+  { label: "Gallery", to: "/gallery" },
   { label: "Contact Us", to: "/contact" },
 ];
 

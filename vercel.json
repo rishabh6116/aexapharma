@@ -1,13 +1,20 @@
 {
   "cleanUrls": true,
   "trailingSlash": false,
-  "redirects": [{ "source": "/products/cefilan-of-cefilan-200", "destination": "/products/cefilan-of", "permanent": true }],
-  "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }],
+  "redirects": [
+    { "source": "/(.*)", "has": [{ "type": "host", "value": "www.aexapharma.com" }], "destination": "https://aexapharma.com/$1", "permanent": true },
+    { "source": "/media", "destination": "/gallery", "permanent": true },
+    { "source": "/index.html", "destination": "/", "permanent": true },
+    { "source": "/products/cefilan-of-cefilan-200", "destination": "/products/cefilan-of", "permanent": true }
+  ],
   "headers": [
     { "source": "/assets/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }] },
+    { "source": "/(favicon.ico|favicon-32.png|favicon-48.png|icon-192.png|icon-512.png|apple-touch-icon.png)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=604800" }] },
     { "source": "/(.*)", "headers": [
       { "key": "X-Content-Type-Options", "value": "nosniff" },
-      { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" }
+      { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
+      { "key": "X-Frame-Options", "value": "SAMEORIGIN" },
+      { "key": "Strict-Transport-Security", "value": "max-age=63072000; includeSubDomains; preload" }
     ] }
   ]
 }

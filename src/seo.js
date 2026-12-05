@@ -6,8 +6,11 @@
    Pure JS (no JSX, no DOM) so it also runs in Node.
    ------------------------------------------------------------------ */
 import {
-  LEGAL_NAME, COMPANY, ADDRESS, EMAIL, PHONES, TAGLINE, THERAPIES, PRODUCTS, slugify,
+  LEGAL_NAME, COMPANY, ADDRESS, EMAIL, EMAILS, PHONES, TAGLINE, THERAPIES, PRODUCTS, slugify,
 } from "./data.js";
+
+export const GEO = { lat: 19.2183, lng: 72.9781 };
+export const MAP_LINK = "https://www.google.com/maps?q=Rameshwar%20Bhuvan%2C%20Pokharan%20Road%20No.%201%2C%20Samata%20Nagar%2C%20Thane%20West%2C%20400606";
 
 /* TODO: if your live domain is different, change it here (only place). */
 export const SITE_URL = "https://aexapharma.com";
@@ -22,14 +25,47 @@ export const productPath = (p) => `/products/${slugify(p.name)}`;
 const activesOf = (p) => p.formulation.map(([m]) => m);
 const activesWithDose = (p) => p.formulation.map(([m, d]) => (d && d !== "—" ? `${m} ${d}` : m));
 
+
+/* ---------- Visible on-page text shared by React, prerender and JSON-LD ---------- */
+const joinAnd = (arr) => (arr.length < 2 ? arr.join("") : arr.slice(0, -1).join(", ") + " and " + arr[arr.length - 1]);
+const phoneText = () => PHONES.map((x) => x.display).join(" / ");
+
+export function productAbout(p) {
+  return `${p.name} is a ${p.indication.toLowerCase()} formulation from ${LEGAL_NAME}, Thane, Maharashtra. It combines ${joinAnd(activesWithDose(p))}. ${p.benefit}`;
+}
+
+export function productFaqs(p) {
+  return [
+    [`What is ${p.name}?`, productAbout(p)],
+    [`What is the composition of ${p.name}?`, `${p.name} contains ${joinAnd(activesWithDose(p))}${p.dosage && p.formulation.some(([, d]) => !d || d === "—") ? ` (${p.dosage})` : ""}.`],
+    [`Who makes ${p.name}?`, `${p.name} is a brand of ${LEGAL_NAME}, ${ADDRESS}. Aexa Pharma formulations are manufactured under WHO-GMP compliant conditions.`],
+    [`How can doctors, pharmacists or distributors enquire about ${p.name}?`, `Use the inquiry form on the Aexa Pharma contact page, call ${phoneText()} or write to ${EMAILS.join(" or ")}. The team replies within one business day.`],
+    [`Can ${p.name} be used without a doctor's advice?`, `The information on this website is meant for healthcare professionals and trade partners. Use any medicine only as advised by a registered medical practitioner and refer to the approved label and pack insert.`],
+  ];
+}
+
+export const HOME_FAQS = [
+  ["What is AEXA Pharma?", `${LEGAL_NAME} (AEXA Pharma) is a pharmaceutical company in Thane, Maharashtra that develops and markets quality branded medicines and multi-therapeutic formulations for doctors, pharmacists and distributors across India.`],
+  ["Where is AEXA Pharma located?", `${LEGAL_NAME}, ${ADDRESS}.`],
+  ["Which medicines does AEXA Pharma offer?", `AEXA Pharma offers ${PRODUCTS.length} formulations across ${THERAPIES.length} therapeutic areas: ${joinAnd(THERAPIES.map((t) => t.name))}. Brands include ${joinAnd(PRODUCTS.map((x) => x.name))}.`],
+  ["Is AEXA Pharma WHO-GMP compliant?", "AEXA Pharma formulations are manufactured under WHO-GMP compliant conditions, with raw-material testing, batch-wise validation and stability-tested packaging."],
+  ["How can I contact AEXA Pharma?", `Call ${phoneText()}, email ${EMAILS.join(" or ")} or use the contact form on aexapharma.com. Doctors, pharmacists and distributors receive a reply within one business day.`],
+];
+
+const faqLd = (url, faqs) => ({
+  "@type": "FAQPage",
+  "@id": `${url}#faq`,
+  mainEntity: faqs.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })),
+});
+
 /* ---------- Per-page meta ---------- */
 const STATIC_META = {
   "/": {
-    title: "AEXA Pharma | WHO-GMP Pharmaceutical Company in Thane",
+    title: "AEXA Pharma | WHO-GMP Pharma Company in Thane, Maharashtra",
     description:
       "AEXA Pharma – WHO-GMP compliant pharmaceutical manufacturer in Thane, Maharashtra. Anti-infective, gastro, respiratory and pain formulations for India.",
     keywords:
-      "AEXA Pharma, Aexa Pharma Private Limited, pharma company in Thane, WHO-GMP pharmaceutical manufacturer, pharmaceutical formulations India, anti-infective, antibacterial, gastroenterology, respiratory, pain management, pharma distributor Maharashtra",
+      "AEXA Pharma, Aexa Pharma Private Limited, aexapharma, pharma company in Thane, pharmaceutical company Thane Maharashtra, WHO-GMP pharmaceutical manufacturer, pharmaceutical formulations India, branded medicines India, anti-infective, antibacterial, gastroenterology, respiratory, pain management, pharma distributor Maharashtra, medicine manufacturer Thane",
     type: "WebPage",
   },
   "/about": {
@@ -63,18 +99,11 @@ const STATIC_META = {
     keywords: "pharma corporate responsibility, patient safety, ethical pharma marketing, AEXA Pharma CSR",
     crumb: "Responsibility",
   },
-  "/media": {
+  "/gallery": {
     title: "Media & News | AEXA Pharma",
     description: "News, announcements and press updates from AEXA Pharma Private Limited, Thane. Media enquiries welcome.",
     keywords: "AEXA Pharma news, pharma press releases, media enquiries",
     crumb: "Media",
-  },
-  "/careers": {
-    title: "Careers at AEXA Pharma | Pharma Jobs in Thane",
-    description:
-      "Build a career in healthcare with AEXA Pharma in Thane, Maharashtra. Send your resume to be considered for upcoming roles.",
-    keywords: "pharma jobs Thane, AEXA Pharma careers, pharmaceutical careers Maharashtra, medical representative jobs",
-    crumb: "Careers",
   },
   "/contact": {
     title: "Contact AEXA Pharma | Thane, Maharashtra",
@@ -110,7 +139,7 @@ export function productMeta(p) {
       `${p.name} (${activesWithDose(p).join(" + ")}) by AEXA Pharma, Thane. ${p.benefit} Manufactured under WHO-GMP compliant conditions.`,
       158
     ),
-    keywords: `${p.name}, ${activesOf(p).join(", ")}, ${p.indication}, AEXA Pharma`,
+    keywords: `${p.name}, ${p.name} AEXA Pharma, ${activesOf(p).join(" + ")}, ${activesWithDose(p).join(" + ")}, ${activesOf(p).join(", ")}, ${p.indication}, ${p.indication} formulation India, Aexa Pharma Thane`,
     type: "ItemPage",
     crumb: p.name,
   };
@@ -138,15 +167,20 @@ export const SITE_ID = `${SITE_URL}/#website`;
 
 export function organizationLd() {
   return {
-    "@type": "Organization",
+    "@type": ["Organization", "LocalBusiness"],
     "@id": ORG_ID,
+    legalName: LEGAL_NAME,
     name: LEGAL_NAME,
     alternateName: [COMPANY, "AEXA Pharma", "Aexa Pharma Pvt Ltd"],
     url: `${SITE_URL}/`,
-    logo: { "@type": "ImageObject", url: `${SITE_URL}/assets/logo.png`, width: 1017, height: 291 },
+    logo: { "@type": "ImageObject", url: `${SITE_URL}/assets/logo.png`, width: 1213, height: 291 },
     image: OG_IMAGE,
+    geo: { "@type": "GeoCoordinates", latitude: GEO.lat, longitude: GEO.lng },
+    hasMap: MAP_LINK,
+    telephone: PHONES[0].display.replace(/\s+/g, "-"),
+    email: EMAILS,
     description:
-      "WHO-GMP compliant pharmaceutical manufacturer delivering multi-therapeutic formulations for doctors, pharmacists and distribution partners across India.",
+      "Pharmaceutical company in Thane, Maharashtra delivering quality branded medicines and multi-therapeutic WHO-GMP compliant formulations for doctors, pharmacists and distribution partners across India.",
     slogan: TAGLINE,
     address: {
       "@type": "PostalAddress",
@@ -160,7 +194,7 @@ export function organizationLd() {
       "@type": "ContactPoint",
       contactType: "customer service",
       telephone: PHONES.map((p) => p.display.replace(/\s+/g, "-")),
-      email: EMAIL,
+      email: EMAILS,
       areaServed: "IN",
       availableLanguage: ["en", "hi"],
     }],
@@ -235,7 +269,9 @@ export function pageLd(meta) {
     };
   }
   graph.push(page);
+  if (meta.path === "/") graph.push(faqLd(url, HOME_FAQS));
   if (meta.product) {
+    graph.push(faqLd(url, productFaqs(meta.product)));
     graph.push(drugLd(meta.product, meta));
     page.mainEntity = { "@id": `${abs(meta.path)}#drug` };
   }

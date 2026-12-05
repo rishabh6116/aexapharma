@@ -1,111 +1,191 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://aexapharma.com/</loc>
-    <lastmod>2026-11-02</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://aexapharma.com/about</loc>
-    <lastmod>2026-11-02</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://aexapharma.com/products</loc>
-    <lastmod>2026-11-02</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://aexapharma.com/quality</loc>
-    <lastmod>2026-11-02</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://aexapharma.com/responsibility</loc>
-    <lastmod>2026-11-02</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://aexapharma.com/media</loc>
-    <lastmod>2026-11-02</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://aexapharma.com/careers</loc>
-    <lastmod>2026-11-02</lastmod>
+    <loc>https://aexapharma.com/gallery</loc>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://aexapharma.com/contact</loc>
-    <lastmod>2026-11-02</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://aexapharma.com/privacy-policy</loc>
-    <lastmod>2026-11-02</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.3</priority>
   </url>
   <url>
     <loc>https://aexapharma.com/disclaimer</loc>
-    <lastmod>2026-11-02</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.3</priority>
   </url>
   <url>
     <loc>https://aexapharma.com/products/cefilan-of</loc>
-    <lastmod>2026-11-02</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://aexapharma.com/assets/products/cefilan-of-v2.webp</image:loc>
+      <image:title>Cefilan-OF – Anti-Infective | AEXA Pharma</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://aexapharma.com/products/cefilan-200</loc>
-    <lastmod>2026-11-02</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://aexapharma.com/assets/products/cefilan-200-v2.webp</image:loc>
+      <image:title>Cefilan-200 – Anti-Infective | AEXA Pharma</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://aexapharma.com/products/rabelan-dsr</loc>
-    <lastmod>2026-11-02</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://aexapharma.com/assets/products/rabelan-dsr-v2.webp</image:loc>
+      <image:title>Rabelan-DSR – Gastroenterology | AEXA Pharma</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://aexapharma.com/products/mair-lc</loc>
-    <lastmod>2026-11-02</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://aexapharma.com/assets/products/mair-lc-tablets-v2.webp</image:loc>
+      <image:title>Mair-LC – Respiratory &amp; Anti-Allergic | AEXA Pharma</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://aexapharma.com/assets/products/mair-lc-syrup-v2.webp</image:loc>
+      <image:title>Mair-LC – Respiratory &amp; Anti-Allergic | AEXA Pharma</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://aexapharma.com/products/vimilan-od</loc>
-    <lastmod>2026-11-02</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://aexapharma.com/assets/products/vimilan-v2.webp</image:loc>
+      <image:title>Vimilan-OD – Daily Support | AEXA Pharma</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://aexapharma.com/products/doxybid-100</loc>
-    <lastmod>2026-11-02</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://aexapharma.com/assets/products/doxybid-100-v2.webp</image:loc>
+      <image:title>Doxybid-100 – Anti-Infective | AEXA Pharma</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://aexapharma.com/products/panocin</loc>
-    <lastmod>2026-11-02</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://aexapharma.com/assets/products/panocin-v2.webp</image:loc>
+      <image:title>Panocin – Pain Management | AEXA Pharma</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://aexapharma.com/products/ycof-dm</loc>
-    <lastmod>2026-11-02</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://aexapharma.com/assets/products/ycof-dm-v2.webp</image:loc>
+      <image:title>Ycof DM – Respiratory | AEXA Pharma</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://aexapharma.com/products/cefelan-200</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://aexapharma.com/assets/products/cefelan-200-v2.webp</image:loc>
+      <image:title>Cefelan-200 – Anti-Infective | AEXA Pharma</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://aexapharma.com/products/supermero-1gm</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://aexapharma.com/assets/products/supermero-1gm-v2.webp</image:loc>
+      <image:title>Supermero-1gm – Anti-Infective | AEXA Pharma</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://aexapharma.com/products/odilan-md</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://aexapharma.com/assets/products/odilan-md-v2.webp</image:loc>
+      <image:title>Odilan-MD – Gastroenterology | AEXA Pharma</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://aexapharma.com/products/ycof-am</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://aexapharma.com/assets/products/ycof-am-v2.webp</image:loc>
+      <image:title>Ycof-AM – Respiratory | AEXA Pharma</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://aexapharma.com/products/kidvital</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://aexapharma.com/assets/products/kidvital-v2.webp</image:loc>
+      <image:title>Kidvital – Daily Support | AEXA Pharma</image:title>
+    </image:image>
   </url>
 </urlset>

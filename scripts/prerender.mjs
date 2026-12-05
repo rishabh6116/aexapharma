@@ -17,9 +17,9 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { headModel, ALL_PATHS, SITE_URL, productPath } from "../src/seo.js";
+import { headModel, ALL_PATHS, SITE_URL, productPath, productAbout, productFaqs, HOME_FAQS } from "../src/seo.js";
 import {
-  LEGAL_NAME, COMPANY, ADDRESS, EMAIL, PHONES, TAGLINE, THERAPIES, PRODUCTS, QUALITY,
+  LEGAL_NAME, COMPANY, ADDRESS, EMAIL, EMAILS, PHONES, TAGLINE, THERAPIES, PRODUCTS, QUALITY,
   VISION, MISSION, MISSION_LONG, ABOUT_INTRO, VALUES, RESPONSIBILITY, NAV, slugify, therapySlug,
 } from "../src/data.js";
 
@@ -58,6 +58,7 @@ export function seoBlock(p) {
 const ul = (items) => `<ul>${items.map((i) => `<li>${i}</li>`).join("")}</ul>`;
 const a = (to, label) => `<a href="${to}">${esc(label)}</a>`;
 const formula = (p) => ul(p.formulation.map(([m, d]) => `${esc(m)}${d && d !== "—" ? ` ${esc(d)}` : ""}`));
+const faqHtml = (faqs) => `<section><h2>Frequently asked questions</h2>${faqs.map(([q, a]) => `<h3>${esc(q)}</h3><p>${esc(a)}</p>`).join("")}</section>`;
 const productLi = (p) => `${a(productPath(p), p.name)} – ${esc(p.benefit)}`;
 
 function navHtml() {
@@ -77,6 +78,7 @@ function bodyFor(p, meta) {
       ${ul(THERAPIES.map((t) => `${a(`/products#${therapySlug(t)}`, t.name)} – ${esc(t.desc)}`))}
       <h2>Featured formulations</h2>
       ${ul(PRODUCTS.map(productLi))}
+      ${faqHtml(HOME_FAQS)}
       <h2>Partner with ${esc(COMPANY)}</h2>
       <p>Whether you are a doctor, pharmacist or distributor, our team responds to every inquiry within one business day. ${a("/contact", "Get in touch")}.</p>`;
   } else if (p === "/about") {
@@ -91,7 +93,9 @@ function bodyFor(p, meta) {
     const x = meta.product;
     h1 = x.name;
     inner = `<p>${esc(x.benefit)}</p><h2>Active formulation</h2>${formula(x)}
-      <h2>Dosage / presentation</h2><p>${esc(x.dosage)}</p><h2>Indication</h2><p>${esc(x.indication)}</p>
+      <h2>Indication</h2><p>${esc(x.indication)}</p>
+      <h2>About ${esc(x.name)}</h2><p>${esc(productAbout(x))}</p>
+      ${faqHtml(productFaqs(x))}
       <p>${a("/products", "All AEXA Pharma products")} · ${a(`/contact?product=${encodeURIComponent(x.name)}`, "Inquire now")}</p>`;
   } else if (p === "/quality") {
     inner = `<p>Every batch passes through validated checkpoints before it reaches a pharmacy shelf.</p>
@@ -99,13 +103,11 @@ function bodyFor(p, meta) {
   } else if (p === "/responsibility") {
     inner = `<p>Caring for patients, partners and the environment is part of how we make medicines.</p>
       ${ul(RESPONSIBILITY.map(([t, d]) => `<b>${esc(t)}</b> – ${esc(d)}`))}`;
-  } else if (p === "/media") {
-    inner = `<p>News, announcements and updates from ${esc(COMPANY)}. For media enquiries write to <a href="mailto:${EMAIL}">${EMAIL}</a>.</p>`;
-  } else if (p === "/careers") {
-    inner = `<p>Join a team that is advancing health and expanding hope. Send your resume to <a href="mailto:${EMAIL}">${EMAIL}</a>.</p>`;
+  } else if (p === "/gallery") {
+    inner = `<p>A look at the ${esc(COMPANY)} product range.</p>`;
   } else if (p === "/contact") {
     inner = `<p>Our team responds to every inquiry within one business day.</p>
-      <address><b>${esc(LEGAL_NAME)}</b><br />${esc(ADDRESS)}<br />Phone: ${PHONES.map((p) => `<a href="${p.href}">${esc(p.display)}</a>`).join(", ")}<br />Email: <a href="mailto:${EMAIL}">${EMAIL}</a></address>`;
+      <address><b>${esc(LEGAL_NAME)}</b><br />${esc(ADDRESS)}<br />Phone: ${PHONES.map((p) => `<a href="${p.href}">${esc(p.display)}</a>`).join(", ")}<br />Email: ${EMAILS.map((m) => `<a href="mailto:${m}">${m}</a>`).join(", ")}</address>`;
   } else {
     if (meta.noindex) h1 = "Page not found";
     inner = `<p>${esc(meta.description)}</p>`;
@@ -119,10 +121,15 @@ function bodyFor(p, meta) {
 function sitemapXml() {
   const day = new Date().toISOString().slice(0, 10);
   const prio = (p) => (p === "/" ? "1.0" : p === "/products" || p.startsWith("/products/") ? "0.8" : p === "/privacy-policy" || p === "/disclaimer" ? "0.3" : "0.7");
+  const imgs = (p) => {
+    const prod = PRODUCTS.find((x) => productPath(x) === p);
+    if (!prod || !prod.images) return "";
+    return prod.images.map((i) => `\n    <image:image>\n      <image:loc>${abs(i)}</image:loc>\n      <image:title>${esc(prod.name)} – ${esc(prod.indication)} | AEXA Pharma</image:title>\n    </image:image>`).join("");
+  };
   const urls = ALL_PATHS.map(
-    (p) => `  <url>\n    <loc>${abs(p)}</loc>\n    <lastmod>${day}</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>${prio(p)}</priority>\n  </url>`
+    (p) => `  <url>\n    <loc>${abs(p)}</loc>\n    <lastmod>${day}</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>${prio(p)}</priority>${imgs(p)}\n  </url>`
   );
-  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join("\n")}\n</urlset>\n`;
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n${urls.join("\n")}\n</urlset>\n`;
 }
 
 /* ---------- main ---------- */
