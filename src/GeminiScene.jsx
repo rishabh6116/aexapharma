@@ -60,14 +60,23 @@ export default function GeminiScene() {
     const tint = () => { const lt = document.documentElement.dataset.theme === "light"; lines.forEach((l) => { l.material.color.set(lt ? 0x14111a : 0xffffff); l.material.opacity = lt ? 0.35 : 0.28; });
       sph.material.color.set(lt ? 0x1c1a20 : 0x15121c); sph.material.emissive.set(0xffffff); sph.material.emissiveMap = lt ? ltex : dtex; sph.material.needsUpdate = true; sph.material.roughness = lt ? 0.8 : 0.7; amb.color.set(0xffffff); amb.intensity = lt ? 3.4 : 0.9; lo.intensity = lt ? 1.4 : 3.2; lp.intensity = lt ? 1 : 2.2; draw(); };
     const mo = new MutationObserver(tint); mo.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+    /* Phones / narrow screens: centre the sphere on the AEXA PHARMA + tagline block (measured from the page), so the text sits in the middle of the sphere exactly like on desktop. */
+    let gy = 0;
+    const measure = () => {
+      const b = document.querySelector(".gm-brand"), t = document.querySelector(".gm-title"); if (!b || !t) return;
+      const sr = el.getBoundingClientRect(), br = b.getBoundingClientRect(), tr = t.getBoundingClientRect();
+      if (!sr.height) return;
+      const cy = (br.top + tr.bottom) / 2 - sr.top;
+      gy = (0.5 - cy / sr.height) * 2 * cam.position.z * Math.tan((cam.fov / 2) * Math.PI / 180);
+    };
     let p = 0, run = false, vis = true, raf = 0;
     const draw = () => {
-      const a = cam.aspect, k = a < 0.8 ? 0.62 : a < 1.2 ? 0.82 : 1;
-      G.scale.setScalar(k); G.position.set(0, a < 0.8 ? 0.8 : 0, 0); /* no scroll-linked shift: the sphere stays fixed inside the hero, so it never drifts up and then pops back down */
+      const a = cam.aspect, k = a < 0.8 ? Math.min(0.58, a * 1.06) : a < 1.2 ? 0.82 : 1; /* phones: smaller sphere so the orbit lines show around it (scales with screen width) */
+      G.scale.setScalar(k); G.position.set(0, a < 1.2 ? gy : 0, 0); /* no scroll-linked shift: the sphere stays fixed inside the hero, so it never drifts up and then pops back down */
       disc.position.set(a < 0.8 ? 1.9 : 3.1, a < 0.8 ? 1.6 : 0.5, 1.5); disc.scale.setScalar(k);
       R.render(sc, cam);
     };
-    const size = () => { const w = el.clientWidth || 1, h = el.clientHeight || 1; R.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); draw(); };
+    const size = () => { const w = el.clientWidth || 1, h = el.clientHeight || 1; R.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); measure(); draw(); };
     const loop = (t) => { if (!run) return; sph.rotation.y = t * 0.00008; G.rotation.z = Math.sin(t * 0.0003) * 0.04; draw(); raf = requestAnimationFrame(loop); };
     const sync = () => { const on = vis && !rm && !document.hidden && p < 1; if (on && !run) { run = true; raf = requestAnimationFrame(loop); } else if (!on) run = false; };
     const prog = () => { p = Math.min(1, Math.max(0, scrollY / (el.clientHeight || innerHeight))); if (!run) draw(); };
@@ -77,8 +86,13 @@ export default function GeminiScene() {
     R.domElement.addEventListener("webglcontextlost", lost);
     addEventListener("scroll", onScroll, { passive: true }); addEventListener("resize", size); document.addEventListener("visibilitychange", sync);
     size(); prog(); sync(); tint();
+    const ro = typeof ResizeObserver !== "undefined" ? new ResizeObserver(() => { measure(); if (!run) draw(); }) : null;
+    const copy = document.querySelector(".gm-copy"); if (ro && copy) ro.observe(copy);
+    const re = () => { measure(); if (!run) draw(); };
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(re);
+    const t1 = setTimeout(re, 600), t2 = setTimeout(re, 1800);
     return () => {
-      run = false; cancelAnimationFrame(raf); io.disconnect(); mo.disconnect();
+      run = false; cancelAnimationFrame(raf); io.disconnect(); mo.disconnect(); if (ro) ro.disconnect(); clearTimeout(t1); clearTimeout(t2);
       removeEventListener("scroll", onScroll); removeEventListener("resize", size); document.removeEventListener("visibilitychange", sync);
       R.dispose(); R.domElement.remove();
     };

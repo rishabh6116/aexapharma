@@ -310,3 +310,74 @@ html::after{content:"";position:fixed;left:0;right:0;bottom:-3px;height:6px;back
 /* first section under a banner: extra top space (the banner now flows 44px down into it) */
 .page-hero + *{padding-top:88px!important}
 @media (max-width:899px){.page-hero + *{padding-top:68px!important}}
+
+
+/* =====================================================================
+   MOBILE HOME FIX (phones, <=760px) – desktop is untouched
+   1. Hero photo: the wide shelf photo was being centre-cropped over the whole portrait hero, so pack text
+      showed through behind the headline and the stat cards. It now sits only in the lower part of the hero,
+      fades out towards the top, and the headline / stats sit on a clean background.
+   2. Stat cards are more solid so nothing shows through them.
+   3. Specialty cards: "Explore" drops under the tags instead of floating at the right of wrapped tags.
+   4. Safety nets: nothing can push the page sideways; headings never overflow.
+   ===================================================================== */
+@media (max-width:760px){
+  /* 1. hero photo */
+  .gm-bgimg{
+    inset:auto -2% 0 -2%;height:48%;
+    background-position:50% 100%;
+    opacity:.6;
+    -webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 42%);
+    mask-image:linear-gradient(to bottom,transparent 0,#000 42%);
+    transform:none;
+  }
+  :root[data-theme=light] .gm-bgimg{opacity:.82;filter:contrast(1.05) saturate(1.08)}
+
+  /* hero copy: comfortable side gutter, stat cards a clean 2 x 2 grid */
+  .gm-hero{padding-left:16px;padding-right:16px}
+  .gm-copy{width:100%;max-width:420px}
+  .gm-brand{white-space:normal;text-align:center}
+  .gm-title{text-align:center}
+  .hm-stats{width:100%;display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
+  .hm-stat{min-width:0;padding:12px 14px!important}
+  .hm-stat span{max-width:none!important;overflow-wrap:anywhere}
+
+  /* 2. solid stat cards (no photo bleeding through) */
+  .hm-stat{background:rgba(255,255,255,.94)!important}
+  :root:not([data-theme=light]) .hm-stat{background:rgba(14,12,19,.82)!important}
+
+  /* scrolling strip: solid-ish bar so its text stays readable over the photo */
+  .hm-first .hm-marquee{background:rgba(253,252,250,.9)!important;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+  :root:not([data-theme=light]) .hm-first .hm-marquee{background:rgba(7,6,10,.78)!important}
+
+  /* 3. specialty cards */
+  .hm-foot{flex-direction:column;align-items:flex-start!important;gap:14px}
+  .hm-foot .hm-tags{flex:none;width:100%}
+  .hm-foot .hm-more{margin-left:0}
+
+  /* tighter vertical rhythm between stacked cards */
+  .hm-bento{gap:26px!important}
+  .hm-card,.hm-tile,.hm-link{padding:18px 0!important}
+  .hm-tiles{gap:4px}
+
+  /* 4. safety nets */
+  main{overflow-x:clip}
+  .hm-h2,.hm-cta-in h2{overflow-wrap:break-word}
+  .hm-about-grid,.hm-links,.hm-tiles{min-width:0}
+}
+@media (max-width:360px){
+  .gm-brand{font-size:clamp(30px,10.5vw,40px)}
+  .hm-stat b,.hm-stat b span{font-size:20px!important}
+  .hm-stat>span{font-size:11px!important}
+}
+
+/* ===== Mobile: whole hero block (sphere + AEXA PHARMA text + stat cards) sits a bit higher =====
+   Sphere and text move together (the sphere position is measured from the text, so they stay centred). */
+@media (max-width:760px){
+  .gm-scene,.gm-copy{translate:0 -80px}
+}
+
+/* ===== Mobile: brand text a little smaller so it stays inside the (smaller) sphere ===== */
+@media (max-width:760px){
+  .gm-brand{font-size:clamp(30px,10vw,50px)}
+}
