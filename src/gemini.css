@@ -427,3 +427,16 @@ body::before{filter:none!important;will-change:auto}
   .hm-pcard .hm-pimg img{transform:scale(1.16)!important}
   html::after{display:none}
 }
+
+
+/* =====================================================================
+   DARK MODE – product slides (PPT cards) get a solid light background.
+   The card is transparent by design (it shows the page behind it); on the dark page its dark text
+   (headings, lead, bullet text) became unreadable. A warm off-white fill with a faint brand-colour tint fixes it.
+   Light theme is untouched.
+   ===================================================================== */
+:root:not([data-theme=light]) .pa-card{
+  background:color-mix(in srgb,var(--a1) 7%,#fffaf5)!important;
+  border:1px solid color-mix(in srgb,var(--a1) 35%,#fffaf5)!important;
+  box-shadow:0 14px 34px rgba(0,0,0,.45),0 2px 8px rgba(0,0,0,.25)!important;
+}
