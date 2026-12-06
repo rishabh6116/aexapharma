@@ -35,7 +35,7 @@ export function enableScrollFx() {
       el.classList.remove("rv", "reveal", "in");
       el.classList.add(cls);
       const idx = counts.get(el.parentElement) || 0; counts.set(el.parentElement, idx + 1);
-      items.push({ el, head: cls === "sx-head", d: (idx % 4) * 0.08, p: -1, c: 9 });
+      items.push({ el, head: cls === "sx-head", d: (idx % 4) * 0.08, p: -1, c: 9, needC: el.classList.contains("hm-pcard") });
     });
   });
   const heroes = [...document.querySelectorAll(".hm-hero, .page-hero")];
@@ -55,12 +55,15 @@ export function enableScrollFx() {
     const heroH = heroes.map((h) => h.offsetHeight || 1);
 
     items.forEach((it, i) => {
-      const top = tops[i], start = vh * (it.head ? 0.97 : 0.99), end = vh * (it.head ? 0.74 : 0.68);
+      const top = tops[i];
+      /* far off-screen and already settled: nothing to update */
+      if ((it.p === 0 && top > vh * 1.6) || (it.p === 1 && (top < -vh * 1.6 - hs[i] || top > vh * 1.6))) return;
+      const start = vh * (it.head ? 0.97 : 0.99), end = vh * (it.head ? 0.74 : 0.68);
       const p0 = clamp((start - top) / (start - end));
       const p = ease(clamp((p0 - it.d) / (1 - it.d)));
       const c = clamp((top + hs[i] / 2 - vh / 2) / vh, -1, 1);
       if (Math.abs(p - it.p) > 0.003) { it.el.style.setProperty("--p", p.toFixed(3)); it.p = p; }
-      if (Math.abs(c - it.c) > 0.003) { it.el.style.setProperty("--c", c.toFixed(3)); it.c = c; }
+      if (it.needC && Math.abs(c - it.c) > 0.003) { it.el.style.setProperty("--c", c.toFixed(3)); it.c = c; }
     });
     heroes.forEach((h, i) => h.style.setProperty("--hp", clamp(sy / heroH[i]).toFixed(3)));
     if (steps) steps.style.setProperty("--lp", clamp((vh * 0.88 - stepsTop) / (vh * 0.5)).toFixed(3));

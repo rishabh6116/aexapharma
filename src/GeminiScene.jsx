@@ -13,8 +13,9 @@ export default function GeminiScene() {
     const el = box.current;
     const rm = matchMedia("(prefers-reduced-motion: reduce)").matches;
     let R;
-    try { R = new THREE.WebGLRenderer({ antialias: true, alpha: true }); } catch (e) { setFallback(true); return; }
-    R.setPixelRatio(Math.min(devicePixelRatio, 1.5));
+    const touch = matchMedia("(pointer:coarse)").matches; /* phones: lighter WebGL (no MSAA, 1x pixels, ~30fps) so scrolling stays smooth */
+    try { R = new THREE.WebGLRenderer({ antialias: !touch, alpha: true, powerPreference: "low-power" }); } catch (e) { setFallback(true); return; }
+    R.setPixelRatio(touch ? 1 : Math.min(devicePixelRatio, 1.5));
     el.appendChild(R.domElement);
     R.domElement.style.cssText = "width:100%;height:100%;display:block";
     const sc = new THREE.Scene(), cam = new THREE.PerspectiveCamera(40, 1, 0.1, 50); cam.position.z = 7;
@@ -77,7 +78,8 @@ export default function GeminiScene() {
       R.render(sc, cam);
     };
     const size = () => { const w = el.clientWidth || 1, h = el.clientHeight || 1; R.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); measure(); draw(); };
-    const loop = (t) => { if (!run) return; sph.rotation.y = t * 0.00008; G.rotation.z = Math.sin(t * 0.0003) * 0.04; draw(); raf = requestAnimationFrame(loop); };
+    let last = 0;
+    const loop = (t) => { if (!run) return; raf = requestAnimationFrame(loop); if (t - last < (touch ? 40 : 16)) return; last = t; sph.rotation.y = t * 0.00008; G.rotation.z = Math.sin(t * 0.0003) * 0.04; draw(); };
     const sync = () => { const on = vis && !rm && !document.hidden && p < 1; if (on && !run) { run = true; raf = requestAnimationFrame(loop); } else if (!on) run = false; };
     const prog = () => { p = Math.min(1, Math.max(0, scrollY / (el.clientHeight || innerHeight))); if (!run) draw(); };
     const onScroll = () => { if (!rm) prog(); sync(); };

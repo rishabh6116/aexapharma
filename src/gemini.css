@@ -397,3 +397,33 @@ html::after{content:"";position:fixed;left:0;right:0;bottom:-3px;height:6px;back
   }
   .gm-scene,.gm-copy{translate:0 -16px}
 }
+
+
+/* =====================================================================
+   PERFORMANCE – smooth scrolling (esp. phones, incl. "Desktop site" mode)
+   The jank came from full-screen GPU-heavy layers that were repainted while scrolling:
+   a fixed blurred + animated gradient, a fixed SVG-noise layer with mix-blend-mode, many backdrop-filters,
+   dozens of will-change / preserve-3d layers and a 60fps WebGL sphere. The look is kept; the cost is removed.
+   ===================================================================== */
+
+/* 1. page background: the SVG noise ("fabric folds") layer is gone (turbulence + blend + blur was the heaviest item);
+      the soft colour fields stay, but without the 26px blur (the gradients are already soft) */
+body::after{display:none!important}
+body::before{filter:none!important;will-change:auto}
+
+/* 2. touch devices (phones / tablets, also in Desktop-site mode): static background, no glass blur, no extra layers */
+@media (pointer:coarse),(max-width:899px){
+  body::before{animation:none!important;inset:0!important}
+  .header,.hm-stat,.hm-first .hm-marquee,.hm-pcard .hm-ptag,.hm-pbody,.gm-eyebrow{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+  .header.is-home.scrolled,.header:not(.is-home){background:rgba(253,252,250,.97)!important}
+  :root:not([data-theme=light]) .header.is-home.scrolled,:root:not([data-theme=light]) .header:not(.is-home){background:rgba(7,6,10,.96)!important}
+  .hm-stat{background:rgba(255,255,255,.94)!important}
+  :root:not([data-theme=light]) .hm-stat{background:rgba(14,12,19,.88)!important}
+  .hm-card,.hm-tile,.hm-pcard,.hm-link,.hm-step,.prod-card,.fm-card{transform-style:flat;will-change:auto}
+  .sx,.sx-l,.sx-r,.sx-head{will-change:auto}
+  .gm-bgimg{filter:none!important;will-change:auto;transform:none}
+  .ph-blob,.hm-blob{animation:none!important;filter:blur(40px)}
+  .hm-marquee{transform:none!important}
+  .hm-pcard .hm-pimg img{transform:scale(1.16)!important}
+  html::after{display:none}
+}
