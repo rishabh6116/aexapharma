@@ -381,3 +381,19 @@ html::after{content:"";position:fixed;left:0;right:0;bottom:-3px;height:6px;back
 @media (max-width:760px){
   .gm-brand{font-size:clamp(30px,10vw,50px)}
 }
+
+/* =====================================================================
+   PHONE IN "DESKTOP SITE" MODE (and portrait tablets): width >= 761px but the screen is TALL (~980 x 2100).
+   The hero used to stretch to the full screen height, so the sphere + AEXA PHARMA block got centred far
+   down the page and the first section looked "pulled down". Here the hero keeps a normal desktop
+   (landscape ~16:10) height, so it looks exactly like on a computer; the next sections follow right below.
+   Real desktops / landscape screens are untouched.
+   ===================================================================== */
+@media (min-width:761px) and (max-aspect-ratio:1/1){
+  .gm-hero{
+    min-height:calc(62vw / var(--hm-zoom,.9) + 30px);
+    padding-top:clamp(96px,11vw,140px);
+    padding-bottom:clamp(30px,4vw,50px);
+  }
+  .gm-scene,.gm-copy{translate:0 -16px}
+}
