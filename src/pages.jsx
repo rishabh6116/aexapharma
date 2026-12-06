@@ -267,7 +267,6 @@ export function Contact() {
       <section className="section contact">
         <div className="wrap contact-grid">
           <div className="ct-info">
-            <span className="hm-kicker">Reach us</span>
             <h2 className="orange-h">Get in touch</h2>
             <p className="ct-name">{LEGAL_NAME}</p>
             <div className="ct-card"><span className="ct-ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z" /><circle cx="12" cy="10" r="2.5" /></svg></span><div><b>Address</b><p>{ADDRESS}</p></div></div>

@@ -1,6 +1,8 @@
 <!DOCTYPE html>
 <html lang="en-IN">
   <head>
+    <script>var t="light";try{t=localStorage.getItem("aexa-theme")==="dark"?"dark":"light"}catch(e){}document.documentElement.dataset.theme=t;</script>
+    <style>html,body{background:#f7f5f2}</style>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
 
@@ -62,25 +64,26 @@
     <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&family=Plus+Jakarta+Sans:wght@500;700;800&family=Cinzel+Decorative:wght@700&family=Montserrat:wght@500&display=swap" rel="stylesheet" />
 
     <link rel="manifest" href="/manifest.webmanifest" />
-    <link rel="preload" as="image" href="/assets/logo.png" />
+    <link rel="preload" as="image" href="/icon.svg" type="image/svg+xml" />
     <noscript><style>#preloader{display:none!important}</style></noscript>
   </head>
   <body>
     <style>
-      #preloader{position:fixed;inset:0;z-index:9999;background:#fff;display:grid;place-items:center;transition:opacity .6s ease,visibility .6s}
+      #preloader{position:fixed;inset:0;z-index:9999;background:#f7f5f2;display:grid;place-items:center;transition:opacity .6s ease,visibility .6s}
       #preloader.hide{opacity:0;visibility:hidden}
       #preloader .box{position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden;border-radius:12px;animation:pl-in .7s cubic-bezier(.22,.8,.3,1) both}
-      #preloader img{display:block;height:84px;width:auto;max-width:80vw;animation:pl-breathe 2s ease-in-out .7s infinite}
-      #preloader .box::after{content:"";position:absolute;top:0;bottom:0;left:0;width:45%;background:linear-gradient(100deg,transparent 0%,rgba(255,255,255,.75) 50%,transparent 100%);transform:translateX(-130%) skewX(-12deg);animation:pl-shine 1.8s ease-in-out .5s infinite}
+      /* only the "A" mark (public/icon.svg, vector: stays sharp at any size / zoom) */
+      #preloader img{display:block;height:160px;width:160px;will-change:transform,opacity;animation:pl-breathe 2.4s cubic-bezier(.45,0,.55,1) .7s infinite}
+      #preloader .box::after{-webkit-mask:url(/icon.svg) center/contain no-repeat;mask:url(/icon.svg) center/contain no-repeat;content:"";position:absolute;top:0;bottom:0;left:0;width:45%;background:linear-gradient(100deg,transparent 0%,rgba(255,255,255,.75) 50%,transparent 100%);transform:translateX(-130%) skewX(-12deg);will-change:transform;animation:pl-shine 2.2s cubic-bezier(.45,0,.2,1) .5s infinite}
       #preloader.hide .box{transform:scale(1.04);transition:transform .6s ease}
       @keyframes pl-in{from{opacity:0;transform:translateY(10px) scale(.96)}to{opacity:1;transform:none}}
-      @keyframes pl-breathe{0%,100%{opacity:1}50%{opacity:.82}}
+      @keyframes pl-breathe{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.9;transform:scale(1.025)}}
       @keyframes pl-shine{0%{transform:translateX(-130%) skewX(-12deg)}60%,100%{transform:translateX(330%) skewX(-12deg)}}
-      @media (max-width:760px){#preloader img{height:50px;max-width:56vw}#preloader .box{border-radius:9px}}
+      @media (max-width:760px){#preloader img{height:112px;width:112px}#preloader .box{border-radius:9px}}
       @media (prefers-reduced-motion:reduce){#preloader .box,#preloader img,#preloader .box::after{animation:none}#preloader .box::after{display:none}}
     </style>
     <div id="preloader" role="status" aria-label="Loading">
-      <div class="box"><img src="/assets/logo.png" alt="" /></div>
+      <div class="box"><img src="/icon.svg" width="512" height="512" alt="" /></div>
     </div>
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>

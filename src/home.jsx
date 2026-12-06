@@ -6,7 +6,7 @@ import {
   COMPANY, LEGAL_NAME, PHONES, PILLS, THERAPIES, PRODUCTS, slugify, therapySlug,
 } from "./data.js";
 
-const Scene3D = lazy(() => import("./Scene3D.jsx"));
+const GeminiScene = lazy(() => import("./GeminiScene.jsx"));
 const productPath = (p) => `/products/${slugify(p.name)}`;
 const reduced = () => typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -51,86 +51,28 @@ function Counter({ value }) {
 }
 
 
-/* ---------------- Hero ---------------- */
+/* ---------------- Hero (Gemini-style: sphere + orbits + light/heavy headline) ---------------- */
 function Hero() {
-  const ref = useRef(null);
-  const onMove = (e) => {
-    const el = ref.current;
-    if (!el || reduced()) return;
-    const r = el.getBoundingClientRect();
-    el.style.setProperty("--mx", ((e.clientX - r.left) / r.width - 0.5).toFixed(3));
-    el.style.setProperty("--my", ((e.clientY - r.top) / r.height - 0.5).toFixed(3));
-  };
-  const words = ["Advancing", "Health,", "Expanding", "Hope."];
-  const brand = "AEXA PHARMA";
-  const lockRef = useRef(null);
-
-  /* Align the tagline: starts under the "E" of AEXA, line 1 ends under the "M" of PHARMA.
-     Everything is measured in layout units and applied as ratios/em, so it stays correct at any screen size. */
-  useLayoutEffect(() => {
-    const lock = lockRef.current;
-    if (!lock) return;
-    const fit = () => {
-      const h1 = lock.querySelector(".hm-title");
-      const chars = lock.querySelectorAll(".hm-bc");
-      const w0 = lock.querySelector('.hm-w[data-k="0"]');
-      const w1 = lock.querySelector('.hm-w[data-k="1"]');
-      if (!h1 || chars.length < 10 || !w0 || !w1) return;
-      const stats = lock.parentElement && lock.parentElement.querySelector(".hm-stats");
-      if (stats) stats.style.left = window.innerWidth < 900 ? "0px" : "-6px"; /* small nudge left of exact centre */
-      if (window.innerWidth < 900) { h1.style.removeProperty("--k"); h1.style.removeProperty("margin-left"); return; }
-      const startX = chars[1].offsetLeft;                         // left edge of E
-      const endX = chars[9].offsetLeft + chars[9].offsetWidth;    // right edge of M
-      const target = endX - startX;
-      const k0 = 0.5;
-      h1.style.setProperty("--k", k0);
-      h1.style.marginLeft = "0px";
-      const line1 = w1.offsetLeft + w1.offsetWidth - w0.offsetLeft;
-      if (!line1) return;
-      h1.style.setProperty("--k", (k0 * target / line1).toFixed(4));
-      h1.style.marginLeft = (startX / lock.offsetWidth * 100).toFixed(3) + "%";
-    };
-    fit();
-    const again = () => requestAnimationFrame(fit);
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(again);
-    window.addEventListener("resize", again);
-    return () => window.removeEventListener("resize", again);
+  /* TEMPORARY: faint pharmacy photo behind the hero, drifting slightly with the mouse (remove <div className="gm-bgimg"> to undo) */
+  const sec = useRef(null);
+  useEffect(() => {
+    const el = sec.current;
+    if (!el || matchMedia("(prefers-reduced-motion: reduce)").matches || !matchMedia("(pointer:fine)").matches) return;
+    let raf = 0, tx = 0, ty = 0, x = 0, y = 0;
+    const loop = () => { x += (tx - x) * 0.06; y += (ty - y) * 0.06; el.style.setProperty("--mx", x.toFixed(3)); el.style.setProperty("--my", y.toFixed(3)); raf = Math.abs(tx - x) + Math.abs(ty - y) > 0.001 ? requestAnimationFrame(loop) : 0; };
+    const move = (e) => { const r = el.getBoundingClientRect(); tx = (e.clientX - r.left) / r.width - 0.5; ty = (e.clientY - r.top) / r.height - 0.5; if (!raf) raf = requestAnimationFrame(loop); };
+    el.addEventListener("pointermove", move);
+    return () => { el.removeEventListener("pointermove", move); cancelAnimationFrame(raf); };
   }, []);
-
   return (
-    <section className="hm-hero" ref={ref} onMouseMove={onMove}>
-      <div className="hm-blob b1" aria-hidden="true" /><div className="hm-blob b2" aria-hidden="true" /><div className="hm-blob b3" aria-hidden="true" />
-      <div className="hm-grain" aria-hidden="true" />
-      <div className="wrap hm-hero-grid">
-        <div className="hm-copy">
-          <div className="hm-lockup-wrap">
-          <div className="hm-lockup" ref={lockRef}>
-            <div className="hm-brand" aria-hidden="true">
-              {brand.split("").map((c, i) => <span className="hm-bc" key={i}>{c === " " ? "\u00a0" : c}</span>)}
-            </div>
-            <h1 className="hm-title" aria-label="Advancing Health, Expanding Hope.">
-              {words.map((w, i) => (
-                <span key={w}>
-                  <span className={"hm-w" + (i > 1 ? " grad" : "")} data-k={i} style={{ "--i": i }} aria-hidden="true">{w}</span>
-                  {i === 1 ? <br /> : " "}
-                </span>
-              ))}
-            </h1>
-          </div>
-          <div className="hm-stats">
-            {PILLS.map(([big, small]) => (
-              <div className="hm-stat" key={small}>
-                <b><Counter value={big} /></b>
-                <span>{small}</span>
-              </div>
-            ))}
-          </div>
-          </div>
-        </div>
-
-        <div className="hm-visual hm-visual3d" aria-hidden="true">
-          <div className="hm-core hm-core-fallback"><HeroArt /></div>
-          <Suspense fallback={null}><Scene3D /></Suspense>
+    <section className="gm-hero" ref={sec}>
+      <div className="gm-bgimg" aria-hidden="true" />
+      <Suspense fallback={null}><GeminiScene /></Suspense>
+      <div className="gm-copy">
+        <p className="gm-brand">AEXA PHARMA</p>
+        <h1 className="gm-title"><span className="l">Advancing Health,</span><span className="h">Expanding Hope.</span></h1>
+        <div className="hm-stats">
+          {PILLS.map(([big, small]) => (<div className="hm-stat" key={small}><b><Counter value={big} /></b><span>{small}</span></div>))}
         </div>
       </div>
     </section>
@@ -167,13 +109,14 @@ export default function HomePage() {
   ];
   return (
     <>
-      <Hero />
-      <Marquee />
+      <div className="hm-first">
+        <Hero />
+        <Marquee />
+      </div>
 
       <section className="hm-sec hm-about" id="hm-about">
         <div className="wrap hm-about-grid">
           <div className="rv">
-            <span className="hm-kicker">Who we are</span>
             <h2 className="hm-h2">Healthcare built on <span className="grad">trust and quality</span></h2>
             <p className="hm-lead">
               {LEGAL_NAME} develops and manufactures multi-therapeutic formulations for hospitals,
@@ -199,7 +142,6 @@ export default function HomePage() {
       <section className="hm-sec hm-spec">
         <div className="wrap">
           <div className="hm-head rv">
-            <span className="hm-kicker">Our expertise</span>
             <h2 className="hm-h2">Coverage across <span className="grad">five core specialties</span></h2>
             <p className="hm-lead">From dual-action antibacterials to daily antioxidant support, our portfolio is built around one principle: quality care, always there.</p>
           </div>
@@ -227,7 +169,6 @@ export default function HomePage() {
         <div className="wrap">
           <div className="hm-head row rv">
             <div>
-              <span className="hm-kicker">Our products</span>
               <h2 className="hm-h2">A glimpse of <span className="grad">our products</span></h2>
             </div>
             <Link className="hm-btn ghost" to="/products">View all products</Link>
@@ -262,7 +203,6 @@ export default function HomePage() {
       <section className="hm-sec hm-process">
         <div className="wrap">
           <div className="hm-head center rv">
-            <span className="hm-kicker">Quality first</span>
             <h2 className="hm-h2">From raw material to <span className="grad">finished pack</span></h2>
           </div>
           <ol className="hm-steps">
@@ -283,7 +223,7 @@ export default function HomePage() {
       <section className="hm-cta-band">
         <div className="hm-blob b1" aria-hidden="true" /><div className="hm-blob b2" aria-hidden="true" />
         <div className="wrap hm-cta-in rv">
-          <h2>Partner with {COMPANY}</h2>
+          <h2><span className="cta-l1">Partner</span> with <b>{COMPANY}</b></h2>
           <p>Whether you are a doctor, pharmacist or distributor, our team responds to every inquiry within one business day.</p>
           <div className="hm-roles"><span>Doctors</span><span>Pharmacists</span><span>Distributors</span></div>
           <div className="hm-cta">

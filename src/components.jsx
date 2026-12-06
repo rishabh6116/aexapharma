@@ -49,7 +49,7 @@ export function Logo() {
         window.scrollTo({ top: 0, behavior: "smooth" });
       }
     }}>
-      <img src="/assets/logo.png" width="250" height="60" alt="" />
+      <img src="/assets/logo.svg" width="156" height="40" alt="" decoding="async" />
     </Link>
   );
 }
@@ -66,12 +66,28 @@ export function GlassArt() {
   );
 }
 
+function ThemeToggle() {
+  const [light, setLight] = useState(() => typeof document !== "undefined" && document.documentElement.dataset.theme === "light");
+  const flip = () => {
+    const next = light ? "dark" : "light";
+    document.documentElement.dataset.theme = next;
+    try { localStorage.setItem("aexa-theme", next); } catch (e) {} /* remember the choice across refreshes */
+    setLight(!light);
+  };
+  return (
+    <button className="theme-btn" onClick={flip} aria-pressed={light} aria-label={light ? "Switch to dark mode" : "Switch to light mode"}>
+      <svg className="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" /></svg>
+      <svg className="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" /></svg>
+    </button>
+  );
+}
+
 export function Header({ path }) {
   const [open, setOpen] = useState(false);
   useEffect(() => setOpen(false), [path]);
   const active = (to) => (to === "/" ? path === "/" : path === to || path.startsWith(to + "/"));
   return (
-    <header className="header">
+    <header className={"header" + (path === "/" ? " is-home" : "")}>
       <div className="wrap nav">
         <Logo />
         <button className="menu-btn" aria-expanded={open} aria-controls="mainnav" onClick={() => setOpen(!open)}>
@@ -93,6 +109,7 @@ export function Header({ path }) {
             ))}
           </ul>
         </nav>
+        <ThemeToggle />
       </div>
     </header>
   );
@@ -330,7 +347,7 @@ function AidSlide({ a, k, on, onZoom, zoom, onClose }) {
   return (
     <article className={"pa-slide" + (on ? " on" : "") + (open ? " open" : "")} style={{ "--a1": (AID_THEMES[a.img] || [])[0], "--a2": (AID_THEMES[a.img] || [])[1] }} aria-hidden={!on} inert={on ? undefined : ""} aria-label={`${a.name} ${a.kind}, ${k + 1} of ${AIDS.length}`}>
       <div className={"pa-card" + (onZoom ? " zoomable" : "")} onClick={zoomClick}>
-        {onZoom && <button className="pa-zoom" type="button" aria-label={`View ${a.name} ${a.kind} full size`} title="View full size" tabIndex={on ? 0 : -1} onClick={onZoom}>⤢</button>}
+        {onZoom && <button className="pa-zoom" type="button" aria-label={`View ${a.name} ${a.kind} full size`} title="View full size" tabIndex={on ? 0 : -1} onClick={onZoom}><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7" /></svg></button>}
         <div className="pa-media">
           <p className="pa-lead">{a.lead}</p>
           <div className="pa-img"><img src={`/assets/aids/${a.img}.webp`} alt={`${a.name} – ${a.comp}`} loading={k < 2 ? "eager" : "lazy"} decoding="async" /></div>
@@ -497,7 +514,6 @@ export function VisualAids() {
     <section id="visual-aids" className={"section pa"} ref={root}>
       <div className="wrap">
         <div className="hm-head center">
-          <span className="hm-kicker">Product visual aids</span>
           <h2 className="hm-h2">Explore our products <span className="grad">slide by slide</span></h2>
         </div>
 
